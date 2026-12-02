@@ -30,7 +30,10 @@ DRAGON_DTB           := $(DRAGON_KERNEL_DIR)/tegra210-smaug-android.dtb
 DRAGON_DTC          := $(HOST_OUT_EXECUTABLES)/dtc
 # The build's own command line. Bring-up additions until clock and power-domain
 # handling is verified on the Pixel C under Android (the boot test uses them).
-DRAGON_KERNEL_CMDLINE := $(strip $(INTERNAL_KERNEL_CMDLINE) clk_ignore_unused pd_ignore_unused)
+# Set DRAGON_BRINGUP_CMDLINE empty (product makefile) for a build without them; test
+# kernels drop them with KTEST_CMDLINE_REMOVE (lineage/kernel-test/ktest.sh).
+DRAGON_BRINGUP_CMDLINE ?= clk_ignore_unused pd_ignore_unused
+DRAGON_KERNEL_CMDLINE := $(strip $(INTERNAL_KERNEL_CMDLINE) $(DRAGON_BRINGUP_CMDLINE))
 
 INSTALLED_BOOTIMAGE_TARGET_dragon     := $(PRODUCT_OUT)/install/boot-dragon.img
 INSTALLED_RECOVERYIMAGE_TARGET_dragon := $(PRODUCT_OUT)/install/recovery-dragon.img
