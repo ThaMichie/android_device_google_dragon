@@ -5,8 +5,10 @@
 # are; the Pixel C gets its own pair in $(PRODUCT_OUT)/install/, because its
 # bootloader (depthcharge) needs a FIT kernel and reads the command line from the
 # device tree (see mkbootimg-dragon.sh).
-# Flash: fastboot flash boot install/boot-dragon.img
-#        fastboot flash recovery install/recovery-dragon.img
+# Try:   fastboot boot install/boot-dragon.img (bare image, RAM only)
+# Flash: fastboot flash boot install/boot-dragon-vboot.img
+#        fastboot flash recovery install/recovery-dragon-vboot.img
+# (depthcharge boots from the eMMC only ChromeOS verified-boot kernels, see below)
 
 ifneq ($(filter dragon,$(TARGET_TEGRA_MODELS)),)
 
@@ -66,12 +68,51 @@ $(INSTALLED_RECOVERYIMAGE_TARGET_dragon): $(DRAGON_KERNEL_TARGET) $(recovery_ram
 	$(hide) bash $(DRAGON_MKBOOTIMG_SH) $(DRAGON_DTC) $(MKBOOTIMG) $(DRAGON_KERNEL_IMAGE) \
 		$(DRAGON_DTB) $(recovery_ramdisk) "$(DRAGON_KERNEL_CMDLINE)" $@ $(DRAGON_TOOLS)
 
-ALL_DEFAULT_INSTALLED_MODULES += $(INSTALLED_BOOTIMAGE_TARGET_dragon)
-$(INSTALLED_BOOTIMAGE_TARGET): $(INSTALLED_BOOTIMAGE_TARGET_dragon)
-$(INSTALLED_RECOVERYIMAGE_TARGET): $(INSTALLED_RECOVERYIMAGE_TARGET_dragon)
+# depthcharge boots from the eMMC (boot and recovery partitions) only a ChromeOS
+# verified-boot kernel: key block, signed preamble, signed body = the image above.
+# With the bootloader unlocked (developer mode) vboot_reference's public developer
+# keys are accepted; the stock Pixel C install carries the same kernel.keyblock on
+# KERN-A, LNX and recovery. Signed with the tree's own futility (external/
+# vboot_reference, module futility-host), in the layout Google's dragon build used
+# (config and bootloader stub are the one-space dummy file it passed); the
+# independent check is lineage/boot-sign/vboot_kernel.py in build-check.sh.
+# DRAGON_VBOOT_KEYS may point at other keys (a key block and its data key).
+DRAGON_FUTILITY       := $(HOST_OUT_EXECUTABLES)/futility-host
+DRAGON_VBOOT_KEYS     ?= external/vboot_reference/tests/devkeys
+DRAGON_VBOOT_KEYBLOCK := $(DRAGON_VBOOT_KEYS)/kernel.keyblock
+DRAGON_VBOOT_PRIVKEY  := $(DRAGON_VBOOT_KEYS)/kernel_data_key.vbprivk
+INSTALLED_BOOTIMAGE_VBOOT_dragon     := $(PRODUCT_OUT)/install/boot-dragon-vboot.img
+INSTALLED_RECOVERYIMAGE_VBOOT_dragon := $(PRODUCT_OUT)/install/recovery-dragon-vboot.img
+
+# $(1) = bare image, $@ = signed image
+define dragon-vboot-sign
+	$(hide) echo " " > $@.dummy
+	$(hide) $(DRAGON_FUTILITY) vbutil_kernel --pack $@ --keyblock $(DRAGON_VBOOT_KEYBLOCK) \
+		--signprivate $(DRAGON_VBOOT_PRIVKEY) --version 1 --flags 0x1 --arch arm \
+		--vmlinuz $(1) --config $@.dummy --bootloader $@.dummy
+	$(hide) rm -f $@.dummy
+	$(hide) size=$$(stat -c %s $@); [ $$size -le 33554432 ] || \
+		{ echo "$@: $$size bytes, the partition is 33554432" >&2; rm -f $@; exit 1; }
+endef
+
+$(INSTALLED_BOOTIMAGE_VBOOT_dragon): $(INSTALLED_BOOTIMAGE_TARGET_dragon) $(DRAGON_FUTILITY) \
+		$(DRAGON_VBOOT_KEYBLOCK) $(DRAGON_VBOOT_PRIVKEY)
+	$(call pretty,"Target boot image, vboot-signed (Pixel C): $@")
+	$(call dragon-vboot-sign,$<)
+
+$(INSTALLED_RECOVERYIMAGE_VBOOT_dragon): $(INSTALLED_RECOVERYIMAGE_TARGET_dragon) $(DRAGON_FUTILITY) \
+		$(DRAGON_VBOOT_KEYBLOCK) $(DRAGON_VBOOT_PRIVKEY)
+	$(call pretty,"Target recovery image, vboot-signed (Pixel C): $@")
+	$(call dragon-vboot-sign,$<)
+
+ALL_DEFAULT_INSTALLED_MODULES += $(INSTALLED_BOOTIMAGE_TARGET_dragon) \
+	$(INSTALLED_BOOTIMAGE_VBOOT_dragon) $(INSTALLED_RECOVERYIMAGE_VBOOT_dragon)
+$(INSTALLED_BOOTIMAGE_TARGET): $(INSTALLED_BOOTIMAGE_TARGET_dragon) $(INSTALLED_BOOTIMAGE_VBOOT_dragon)
+$(INSTALLED_RECOVERYIMAGE_TARGET): $(INSTALLED_RECOVERYIMAGE_TARGET_dragon) $(INSTALLED_RECOVERYIMAGE_VBOOT_dragon)
 # The install package (mka bacon) takes $(PRODUCT_OUT)/install/ from the target files;
-# releasetools writes install/boot-dragon.img to the Pixel C's boot partition
+# releasetools writes install/boot-dragon-vboot.img to the Pixel C's boot partition
 $(call intermediates-dir-for,PACKAGING,target_files)/$(TARGET_PRODUCT)-target_files.zip: \
-		$(INSTALLED_BOOTIMAGE_TARGET_dragon) $(INSTALLED_RECOVERYIMAGE_TARGET_dragon)
+		$(INSTALLED_BOOTIMAGE_TARGET_dragon) $(INSTALLED_RECOVERYIMAGE_TARGET_dragon) \
+		$(INSTALLED_BOOTIMAGE_VBOOT_dragon) $(INSTALLED_RECOVERYIMAGE_VBOOT_dragon)
 
 endif
