@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C cameras: libcamera's camera HAL (camera.libcamera) inside LineageOS's AIDL
+# camera provider, which runs as hal_camera_default (tegra-x1-lineage,
+# lineage/device-foster/dragon-sepolicy). First draft from reading libcamera; to be
+# checked against the denials on the tablet.
+
+# V4L2 video, sub-device and media controller nodes (video_device, see file_contexts)
+allow hal_camera_default video_device:chr_file rw_file_perms;
+
+# libcamera finds its devices in sysfs (/sys/bus/media, /sys/class/video4linux,
+# /sys/dev/char) and reads the sensors' device-tree nodes (orientation, rotation),
+# all of them plain sysfs here
+r_dir_file(hal_camera_default, sysfs)
+
+# Internal frame buffers and the software ISP's buffers come from the system dma-buf heap
+allow hal_camera_default dmabuf_system_heap_device:chr_file r_file_perms;

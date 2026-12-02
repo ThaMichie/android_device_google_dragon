@@ -3,10 +3,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Pixel C cameras (tegra-x1-lineage). foster's ueventd puts the V4L2 nodes in
-# /dev/camera/ (media:camera 0660) without a label of their own, so they were the
-# generic "device" type that no camera HAL may open. video_device is Android's type
-# for V4L2 nodes; /dev/media0 already has it. Nodes: video0 = IMX208 (front),
-# video1 = IMX219 (rear), v4l-subdev0..4 = CSI channels, sensors, AD5823 lens.
+# Pixel C cameras (tegra-x1-lineage). foster's ueventd used to put the V4L2 nodes in
+# /dev/camera/ (NVIDIA's video4linux rule) without a label of their own, so they
+# were the generic "device" type that no camera HAL may open. lineage/apply.sh now
+# drops that rule (t210-common), so the nodes stay in /dev, where AOSP and the
+# mainline commons label them video_device; these two lines cover a tree without
+# that change. Nodes: video0 = IMX208 (front), video1 = IMX219 (rear),
+# v4l-subdev0..4 = CSI channels, sensors, AD5823 lens; media0.
 /dev/camera/video[0-9]+         u:object_r:video_device:s0
 /dev/camera/v4l-subdev[0-9]+    u:object_r:video_device:s0
+
+# LineageOS's AIDL camera provider, which loads libcamera's camera HAL3 module
+/(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider-service\.lineage    u:object_r:hal_camera_default_exec:s0
