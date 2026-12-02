@@ -15,3 +15,8 @@ r_dir_file(hal_camera_default, sysfs)
 
 # Internal frame buffers and the software ISP's buffers come from the system dma-buf heap
 allow hal_camera_default dmabuf_system_heap_device:chr_file r_file_perms;
+
+# The software ISP renders on the GPU through Mesa (EGL/GLES, /dev/dri render node).
+# gpu_access() is the mainline commons' macro for Mesa clients (te_macros there);
+# the HAL already links the same-process Mesa libraries (gpu_sphal_use in AOSP).
+gpu_access(hal_camera_default)
