@@ -25,6 +25,9 @@ include $(DEVICE_PATH)/modules.mk
 # Recovery: the Pixel C's own partition names (VNR, MD1) and /data encryption flags
 TARGET_RECOVERY_FSTAB := device/nvidia/foster/initfiles/fstab.dragon
 
+# Boot and recovery images: foster's, plus the Pixel C's FIT images
+BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk
+
 # Release tools: foster's, plus the Pixel C's FIT boot image
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
 
