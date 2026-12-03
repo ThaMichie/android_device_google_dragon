@@ -35,14 +35,14 @@ genfscon sysfs /devices/platform/70006300.serial/70006300.serial:0/70006300.seri
 # labels only /class/backlight vendor_sysfs_backlight and gives the composer rw on it,
 # and genfs labels follow the real path (B8a, 2026-12-03).
 genfscon sysfs /devices/platform/7000d100.i2c/i2c-5/5-002c/backlight u:object_r:vendor_sysfs_backlight:s0
-# The SoC description (soc_id = chip ID 0x21): envideo reads it to tell the Tegra
-# generation before it opens NVDEC through TegraDRM. Generic sysfs is closed to the
-# Codec2 service (mediacodec), and without the chip ID hardware decoding falls back
-# to software.
-genfscon sysfs /devices/soc0 u:object_r:sysfs_tegra_soc:s0
 # The eMMC's request queue (boot disk, mmc1 on the SDMMC4 controller): init.rc writes
 # discard_max_bytes through /dev/sys/block/by-name/rootdisk (gap 42, 2026-12-03).
 genfscon sysfs /devices/platform/700b0600.mmc/mmc_host/mmc1/mmc1:0001/block/mmcblk1/queue u:object_r:vendor_sysfs_emmc_queue:s0
 # The HID-over-I2C touchscreen: system_server (inputflinger's EventHub) reads its HID name
 # and country (gap 42, 2026-12-03).
 genfscon sysfs /devices/platform/7000c000.i2c/i2c-0/0-0020/0018:06CB:3370 u:object_r:vendor_sysfs_input_dev:s0
+# The SoC description (soc_id = chip ID 0x21): envideo reads it to tell the Tegra
+# generation before it opens NVDEC through TegraDRM. Generic sysfs is closed to the
+# Codec2 service (mediacodec), and without the chip ID hardware decoding falls back
+# to software.
+genfscon sysfs /devices/soc0 u:object_r:sysfs_tegra_soc:s0
