@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# libcamera runtime configuration on the Pixel C (tegra-x1-lineage,
+# lineage/device-foster/camera), /vendor/etc/libcamera/configuration.yaml.
+---
+version: 1
+configuration:
+  software_isp:
+    # Debayer, colour processing and the conversion to NV12 on the GM20B GPU
+    # (libcamera patches 0009/0010); libcamera falls back to the CPU by itself when
+    # EGL can't be set up. Statistics for AGC/AWB stay on the CPU.
+    mode: gpu
+    # Threads of the CPU fallback: four Cortex-A57, one left to the rest
+    threads: 3
