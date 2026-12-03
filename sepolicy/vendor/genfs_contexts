@@ -43,7 +43,6 @@ genfscon sysfs /devices/soc0 u:object_r:sysfs_tegra_soc:s0
 # The eMMC's request queue (boot disk, mmc1 on the SDMMC4 controller): init.rc writes
 # discard_max_bytes through /dev/sys/block/by-name/rootdisk (gap 42, 2026-12-03).
 genfscon sysfs /devices/platform/700b0600.mmc/mmc_host/mmc1/mmc1:0001/block/mmcblk1/queue u:object_r:vendor_sysfs_emmc_queue:s0
-# Input devices read by system_server (HID name, country) and the sensors HAL (modalias):
-# the HID-over-I2C touchscreen (its HID and input directories) and gpio-keys' input device.
+# The HID-over-I2C touchscreen: system_server (inputflinger's EventHub) reads its HID name
+# and country (gap 42, 2026-12-03).
 genfscon sysfs /devices/platform/7000c000.i2c/i2c-0/0-0020/0018:06CB:3370 u:object_r:vendor_sysfs_input_dev:s0
-genfscon sysfs /devices/platform/gpio-keys/input u:object_r:vendor_sysfs_input_dev:s0
