@@ -52,16 +52,6 @@ on early-init
 on boot
     write /sys/class/devfreq/6000c800.actmon/min_freq 408000000
 
-# Audio (tegra-x1-lineage): BayLibre's generic HAL on the Pixel C's graph card.
-# Its ALSA card id comes from the card name "Google Pixel C" (the HAL matches a
-# part of it); device 0 is ADMAIF1 (I2S1 -> RT5677), playback and capture. The
-# mixer file sets up speaker + headphones + internal mics at once; the kernel
-# mutes the speaker while headphones are plugged in.
-on early-boot
-    setprop persist.vendor.audio.primary.card_name Pixel
-    setprop persist.vendor.audio.primary.device 0
-    setprop persist.vendor.audio.mixer.config /vendor/etc/mixer_controls.dragon.xml
-
 # Sleep (tegra-x1-lineage, docs/notes/android-deep-sleep.md). Deep sleep (SC7) under
 # Android can freeze the tablet shortly after a resume, as adbd re-attaches to the
 # USB device controller; suspend-to-idle showed no freeze. Until the USB cause is
