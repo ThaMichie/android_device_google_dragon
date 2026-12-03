@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): vendor property labels
+vendor.codec2.ffmpeg.zerocopy    u:object_r:vendor_codec2_ffmpeg_prop:s0 exact bool
