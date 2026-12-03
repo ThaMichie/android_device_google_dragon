@@ -48,4 +48,4 @@ genfscon sysfs /devices/platform/7000c000.i2c/i2c-0/0-0020/0018:06CB:3370 u:obje
 genfscon sysfs /devices/soc0 u:object_r:sysfs_tegra_soc:s0
 # Memory clock devfreq (ACTMON): written by the power HAL (hal_power_default.te). The GPU's
 # devfreq is sysfs_gpu already (mainline common), with the power HAL's access there.
-genfscon sysfs /devices/platform/6000c800.actmon/devfreq u:object_r:sysfs_tegra_emc_devfreq:s0
+genfscon sysfs /devices/platform/6000c800.actmon/devfreq u:object_r:vendor_sysfs_tegra_emc_devfreq:s0

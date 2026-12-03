@@ -16,4 +16,4 @@ type vendor_sysfs_input_dev, fs_type, sysfs_type;
 type sysfs_tegra_soc, sysfs_type, fs_type;
 # The memory clock's devfreq (ACTMON, /devices/platform/6000c800.actmon/devfreq): the power
 # HAL raises its min_freq for launches and interaction (powerhint.dragon.json)
-type sysfs_tegra_emc_devfreq, sysfs_type, fs_type;
+type vendor_sysfs_tegra_emc_devfreq, sysfs_type, fs_type;

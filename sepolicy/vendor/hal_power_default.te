@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Pixel C (dragon) power HAL (libperfmgr, powerhint.dragon.json)
 # The memory clock floor for launches and interaction (genfs_contexts)
-allow hal_power_default sysfs_tegra_emc_devfreq:dir r_dir_perms;
-allow hal_power_default sysfs_tegra_emc_devfreq:file rw_file_perms;
+allow hal_power_default vendor_sysfs_tegra_emc_devfreq:dir r_dir_perms;
+allow hal_power_default vendor_sysfs_tegra_emc_devfreq:file rw_file_perms;
 # ADPF: the HAL's sessions set their threads' scheduling (sched_setattr with uclamp),
 # denied without sys_nice (EPERM in its log). The rule Pixel power HALs carry.
 allow hal_power_default self:capability sys_nice;
