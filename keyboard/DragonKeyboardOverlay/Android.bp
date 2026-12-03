@@ -1,0 +1,13 @@
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+// Pixel C keyboard pairing: names the Pixel C keyboard for SystemUI's KeyboardUI,
+// which pairs it over Bluetooth when the tablet-mode switch reports it attached.
+// Enabled only where ro.hardware is "dragon" (see AndroidManifest.xml), so other
+// models in the unified foster build don't go looking for it.
+// From the tegra-x1-lineage project (lineage/device-foster).
+
+runtime_resource_overlay {
+    name: "DragonKeyboardOverlay",
+    sdk_version: "current",
+    soc_specific: true,
+}

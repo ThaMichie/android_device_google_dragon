@@ -1,0 +1,35 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The Pixel C is the tablet model of NVIDIA's Tegra X1 platform: LineageOS's foster_tab
+# product, with the Pixel C's own partitions, bootloader and boot image.
+include device/nvidia/foster_tab/BoardConfig.mk
+
+DEVICE_PATH := device/google/dragon
+
+# Partitions: KERN-A and recovery are 32 MiB, VNR 304 MiB (the Shields' are 25.5 MiB
+# and 540 MiB)
+BOARD_BOOTIMAGE_PARTITION_SIZE     := 33554432
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 33554432
+BOARD_VENDORIMAGE_PARTITION_SIZE   := 318767104
+
+# Assert
+TARGET_OTA_ASSERT_DEVICE := dragon
+TARGET_BOARD_INFO_FILE   := $(DEVICE_PATH)/board-info.txt
+
+# Kernel modules
+include $(DEVICE_PATH)/modules.mk
+
+# Recovery: the Pixel C's own partition names (VNR, MD1) and /data encryption flags
+TARGET_RECOVERY_FSTAB := device/nvidia/foster/initfiles/fstab.dragon
+
+# Release tools: foster's, plus the Pixel C's FIT boot image
+TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
+
+# Properties
+TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
+
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor

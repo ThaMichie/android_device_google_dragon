@@ -1,0 +1,51 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+DEVICE_PATH := device/google/dragon
+
+# Platform choices made before foster's device.mk reads them
+TARGET_MEDIA_C2_HAL := ffmpeg
+
+# Sensors: the Chrome EC's accelerometer, gyroscope, magnetometer and light sensor
+# through Intel's IIO sub-HAL (hardware/intel/sensors-iio)
+TARGET_SENSORS_HAL          := iio
+TARGET_SENSOR_HAL_FEATURES  := accelerometer compass gyroscope light
+
+# No HDMI-CEC: the Pixel C has no HDMI output
+TARGET_TV_HDMI_CEC_HAL :=
+
+# Features the Pixel C does not have (compliance gap rows 1, 2): no Ethernet, no NVIDIA
+# SHIELD features. Read by the foster fork's generic switches.
+TARGET_TEGRA_ETHERNET        := false
+TARGET_TEGRA_NVIDIA_FEATURES := false
+
+# The tablet model of the Tegra X1 platform
+$(call inherit-product, device/nvidia/foster_tab/device.mk)
+
+PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
+
+# Keystore: software KeyMint only, so no hardware keystore feature
+ifneq ($(TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY),true)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/permissions/dragon-no-hardware-keystore.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/dragon-no-hardware-keystore.xml
+endif
+
+# Encryption: dm-default-key options v2 for metadata encryption
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.crypto.dm_default_key.options_format.version=2
+
+# Init
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init/init.dragon.common.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.dragon.common.rc
+
+# Audio, board firmware, keyboard, media, thermal
+include $(DEVICE_PATH)/audio/audio.mk
+include $(DEVICE_PATH)/firmware/firmware.mk
+include $(DEVICE_PATH)/keyboard/keyboard.mk
+include $(DEVICE_PATH)/media/media.mk
+include $(DEVICE_PATH)/thermal/thermal.mk
+
+# Proprietary files (extract-files.py; never committed)
+$(call inherit-product-if-exists, vendor/google/dragon/dragon-vendor.mk)

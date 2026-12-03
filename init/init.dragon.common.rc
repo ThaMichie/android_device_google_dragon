@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon) common init (tegra-x1-lineage, docs/notes/power-performance.md).
+# Replaces foster's init.loki_e_common.rc / init.loki_foster_e_common.rc for the Pixel C.
+# Those are the Shield's (downstream 4.9 kernel, nvgpu): on the mainline 6.18 kernel
+# most of their nodes do not exist, and init waited 10 s at every boot for
+# /sys/devices/57000000.gpu/devfreq/.../available_frequencies (the GPU devfreq is
+# /sys/class/devfreq/57000000.gpu, and nothing on the Pixel C needs it opened up: the
+# power HAL runs as root). Kept here: only what applies to this kernel and hardware.
+# Dropped: nvgpu/gpu.0 and cpuidle_t210/tegra210_dvfs nodes, downstream schedutil
+# tunables (up/down_rate_limit_us, capacity_margin), submit_boost, CDE decompression,
+# rt8168, the Shield controller (Jarvis HID, update_js_touch_fw), the prism display
+# property, camera.disable_zsl_mode (the Pixel C's camera is libcamera's HAL, which
+# does not read it), cpuset writes (AOSP's init.rc copies /dev/cpuset/cpus already), KSM and
+# the in-kernel lowmemorykiller / extra_free_kbytes writes (gone from GKI; lmkd with
+# PSI handles memory pressure, workarounds W21), and the Shield's min_free_kbytes 16384
+# (unmeasured on the Pixel C, and vendor_init may not write it: the kernel sizes it for 3 GB),
+# and the vendor.powerhal.reclaim_compact_mem trigger (drop_caches/compact_memory: nothing
+# sets that property, and vendor_init may not write those nodes either; kcompactd compacts).
+
+import /vendor/etc/init/hw/init.lkm.rc
+
+on post-fs-data
+    chmod 664 /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
+    chmod 664 /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
+
+# zram swap. zram.ko and zsmalloc.ko are GKI modules in /system/lib/modules (listed in its
+# modules.load), but nothing loaded them, so swapon_all found no /dev/block/zram0 and the
+# 3 GB tablet ran without swap. Load it here, after init.dragon.rc's mount_all (imports
+# are parsed after the importing file), pick lz4, then swap on (fstab: zramsize=30%).
+# Temporary (workarounds.md, compliance gap 13): the GKI modules sit on /system/lib/modules
+# without a system_dlkm partition, and nothing loads its modules.load. Once the gap 13
+# layout puts them where Android loads them, zram comes up with the rest: the exec line
+# goes, the lz4 write and swapon_all stay.
+on fs
+    exec u:r:modprobe:s0 -- /system/bin/modprobe -a -d /system/lib/modules zram.ko
+    write /sys/block/zram0/comp_algorithm lz4
+    swapon_all /vendor/etc/fstab.dragon
+
+on early-init
+    write /sys/kernel/mm/transparent_hugepage/enabled "never"
+
+# Memory clock floor (tegra-x1-lineage, roadmap E1). ACTMON scales the EMC by memory
+# traffic and the display requests its own bandwidth (kernel patch 0015), but USB
+# has no bandwidth request: below ~408 MHz the USB device controller starves and
+# stops enumerating, and with the screen off the tablet can go silent (boot-test
+# runs 48-52). Keep at least 408 MHz until USB requests bandwidth.
+# Temporary (workarounds W3): the floor moves into the power HAL, and goes once USB
+# requests its own bandwidth.
+on boot
+    write /sys/class/devfreq/6000c800.actmon/min_freq 408000000
+
+# Sleep (tegra-x1-lineage, docs/notes/android-deep-sleep.md). Deep sleep (SC7) under
+# Android can freeze the tablet shortly after a resume, as adbd re-attaches to the
+# USB device controller; suspend-to-idle showed no freeze. Until the USB cause is
+# fixed Android sleeps in s2idle.
+on boot
+    write /sys/power/mem_sleep s2idle
+
+# Thermal HAL (tegra-x1-lineage, docs/notes/power-performance.md): the Pixel C's own
+# configuration (dragon-thermal.mk). Set before the HAL starts (class hal, late-init).
+on init
+    setprop vendor.thermal.config thermal-dragon.json
