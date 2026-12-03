@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): the battery gauge (bq27742) sits behind the EC's I2C tunnel, a
+# path no generic rule labels. Unlabelled (sysfs), Android's health service may not
+# read it and reports 0 % and no battery.
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/7000c400.i2c:ec@1e:i2c-tunnel/i2c-6/6-0055/power_supply u:object_r:sysfs_batteryinfo:s0
+# The EC's USB-PD charger (cros-usbpd-charger, a cell of cros-ec-dev; the cell numbers
+# follow the EC driver's fixed cell order, the prefix covers any number)
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.1.auto/cros-usbpd-charger u:object_r:sysfs_batteryinfo:s0
+# The EC's sensors (cros-ec-sensorhub and its IIO devices: accelerometer, gyroscope,
+# magnetometer, light, proximity), for the IIO sensors HAL
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.1.auto/cros-ec-sensorhub u:object_r:vendor_sysfs_iio:s0
+# USB device controller (xudc): hal_usb_gadget_default reads current_speed, system_server
+# resolves /sys/class/udc through it; both have read access to sysfs_udc (AOSP and
+# LineageOS mainline common). Path from the tablet (android-checks, 2026-12-02).
+genfscon sysfs /devices/platform/700d0000.usb/udc/700d0000.usb u:object_r:sysfs_udc:s0
+# Wakeup sources: system_suspend reads each source's statistics under the device's own
+# wakeup/ directory. AOSP labels only /class/wakeup and /devices/virtual/wakeup, and genfs
+# labels follow the real path, so each wakeup-capable device needs its line (the prefix
+# also covers wakeupN). The EC (wakeup-source in the DT, path as for the battery above)
+# and the power, volume and lid keys (gpio-keys).
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/gpio-keys/wakeup u:object_r:sysfs_wakeup:s0
+# The other wakeup-capable devices, paths from /sys/class/wakeup on build 17 (B8a,
+# 2026-12-03): the max77620 PMIC RTC and its alarmtimer, the SoC RTC, the XHCI
+# controller and its two root hubs, and the Bluetooth UART's serdev.
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-3/3-003c/max77620-rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000d000.i2c/i2c-3/3-003c/max77620-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/7000e000.rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/70090000.usb/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/70090000.usb/usb1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/70090000.usb/usb2/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/70006300.serial/70006300.serial:0/70006300.serial:0.0/serial0/serial0-0/wakeup u:object_r:sysfs_wakeup:s0
+# Backlight (lp8557 on I2C 5): the composer reads and writes bl_power; mainline common
+# labels only /class/backlight vendor_sysfs_backlight and gives the composer rw on it,
+# and genfs labels follow the real path (B8a, 2026-12-03).
+genfscon sysfs /devices/platform/7000d100.i2c/i2c-5/5-002c/backlight u:object_r:vendor_sysfs_backlight:s0
+# The SoC description (soc_id = chip ID 0x21): envideo reads it to tell the Tegra
+# generation before it opens NVDEC through TegraDRM. Generic sysfs is closed to the
+# Codec2 service (mediacodec), and without the chip ID hardware decoding falls back
+# to software.
+genfscon sysfs /devices/soc0 u:object_r:sysfs_tegra_soc:s0

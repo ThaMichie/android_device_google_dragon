@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# The Pixel C's board files, unchanged from Google's last image for it:
+# ryu-opm8.190605.005 (Android 8.1). sha1 per file; extract-files.py checks them.
+
+# Audio - Realtek ALC5677 DSP (voice activity)
+vendor/firmware/rt5677_elf_vad|4bfd3b98ad9e629de33fc2fcee7f7a873990f333
+
+# Bluetooth - BCM4354 patch RAM, under the name the mainline btbcm driver asks for
+vendor/firmware/bcm4350c0.hcd:vendor/firmware/brcm/BCM4354.google,smaug-rev8.hcd|b8737848d5cc1e8a134f18f074f24fac15436fc5
+
+# Wi-Fi - BCM4354 NVRAM (board calibration), under brcmfmac's board-specific name
+system/etc/wifi/bcmdhd.cal:vendor/firmware/brcm/brcmfmac4354-sdio.google,smaug-rev8.txt|2eaac26bfd852f2053dc6487defda81a6a889c94

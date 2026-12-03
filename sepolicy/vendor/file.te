@@ -1,0 +1,4 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): SoC description in /sys/devices/soc0 (genfs_contexts)
+type sysfs_tegra_soc, sysfs_type, fs_type;

@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Pixel C cameras (tegra-x1-lineage). foster's ueventd puts the V4L2 nodes in
+# /dev/camera/ (media:camera 0660) without a label of their own, so they were the
+# generic "device" type that no camera HAL may open. video_device is Android's type
+# for V4L2 nodes; /dev/media0 already has it. Nodes: video0 = IMX208 (front),
+# video1 = IMX219 (rear), v4l-subdev0..4 = CSI channels, sensors, AD5823 lens.
+/dev/camera/video[0-9]+         u:object_r:video_device:s0
+/dev/camera/v4l-subdev[0-9]+    u:object_r:video_device:s0

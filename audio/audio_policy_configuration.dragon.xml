@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+     Pixel C (dragon) audio policy, installed as
+     /vendor/etc/audio/sku_dragon/audio_policy_configuration.xml: Android looks in
+     /vendor/etc/audio/sku_${ro.boot.product.vendor.sku} first, and init_foster sets
+     the SKU "dragon" on the Pixel C, so the Shields keep their own policy in the
+     unified build. Primary (the Pixel C's), Bluetooth and remote submix modules; the shared files
+     are copied next to it from frameworks/av (foster doesn't install them). USB audio
+     isn't offered yet.
+     From the tegra-x1-lineage project (lineage/device-foster/audio). -->
+<audioPolicyConfiguration version="7.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <globalConfiguration speaker_drc_enabled="false"/>
+    <modules>
+        <xi:include href="primary_audio_policy_configuration.xml"/>
+        <xi:include href="bluetooth_audio_policy_configuration_7_0.xml"/>
+        <xi:include href="r_submix_audio_policy_configuration.xml"/>
+    </modules>
+    <xi:include href="audio_policy_volumes.xml"/>
+    <xi:include href="default_volume_tables.xml"/>
+</audioPolicyConfiguration>

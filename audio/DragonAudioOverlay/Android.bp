@@ -1,0 +1,13 @@
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+// Pixel C headphone detection: the NAU8825 jack reports plugs as SW_HEADPHONE_INSERT /
+// SW_MICROPHONE_INSERT on its input device ("Google Pixel C Headset Jack"), not as the
+// h2w/extcon uevents WiredAccessoryManager listens to by default. Enabled only where
+// ro.hardware is "dragon" (see AndroidManifest.xml).
+// From the tegra-x1-lineage project (lineage/device-foster).
+
+runtime_resource_overlay {
+    name: "DragonAudioOverlay",
+    sdk_version: "current",
+    soc_specific: true,
+}

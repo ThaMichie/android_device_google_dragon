@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Headphone and headset plugs come from the jack's input device switches
+         (SW_HEADPHONE_INSERT, SW_MICROPHONE_INSERT);
+         the kernel has no h2w switch class. -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+</resources>

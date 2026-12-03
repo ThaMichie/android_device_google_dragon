@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): the FFmpeg Codec2 service (mediacodec) decodes on NVDEC through
+# envideo, which reads the chip ID from /sys/devices/soc0/soc_id
+r_dir_file(mediacodec, sysfs_tegra_soc)

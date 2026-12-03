@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Bluetooth: the Pixel C announces itself as what it is (foster's bluetooth.prop names
+# every model "SHIELD Android TV"; workarounds W14)
+bluetooth.device.default_name=Pixel C
