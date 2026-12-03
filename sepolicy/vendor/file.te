@@ -2,3 +2,14 @@
 # SPDX-License-Identifier: Apache-2.0
 # Pixel C (dragon): SoC description in /sys/devices/soc0 (genfs_contexts)
 type sysfs_tegra_soc, sysfs_type, fs_type;
+# SPDX-License-Identifier: MIT
+# Pixel C (dragon) sysfs types for paths AOSP and LineageOS mainline common do not label.
+
+# eMMC request queue of the boot disk: init.rc writes discard_max_bytes through
+# /dev/sys/block/by-name/rootdisk/queue (AOSP lets init write only listed types).
+type vendor_sysfs_emmc_queue, fs_type, sysfs_type;
+
+# Input devices without an AOSP type: the HID-over-I2C touchscreen and gpio-keys.
+# system_server reads the HID name and country (inputflinger's EventHub), the sensors
+# HAL reads modalias while it scans input devices.
+type vendor_sysfs_input_dev, fs_type, sysfs_type;
