@@ -25,6 +25,10 @@ TARGET_TEGRA_DEQP_LEVEL :=
 TARGET_TEGRA_ETHERNET        := false
 TARGET_TEGRA_NVIDIA_FEATURES := false
 
+# No AVF: GKI's kvm-arm.mode=protected cannot run on the Tegra X1's GICv2, so there is
+# no /dev/kvm (read by the tegra-common fork, compliance gap 3)
+TARGET_TEGRA_AVF := false
+
 # The tablet model of the Tegra X1 platform
 $(call inherit-product, device/nvidia/foster_tab/device.mk)
 
