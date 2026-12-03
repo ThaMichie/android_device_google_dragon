@@ -29,6 +29,10 @@ TARGET_TEGRA_NVIDIA_FEATURES := false
 # no /dev/kvm (read by the tegra-common fork, compliance gap 3)
 TARGET_TEGRA_AVF := false
 
+# No low-latency audio: the Pixel C has no FAST path (85 ms measured), so it does not
+# declare android.hardware.audio.low_latency (read by the foster fork, compliance gap 30)
+TARGET_TEGRA_AUDIO_LOW_LATENCY := false
+
 # The tablet model of the Tegra X1 platform
 $(call inherit-product, device/nvidia/foster_tab/device.mk)
 
