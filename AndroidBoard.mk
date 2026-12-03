@@ -7,5 +7,4 @@ LOCAL_PATH := $(call my-dir)
 
 -include device/nvidia/foster_tab/AndroidBoard.mk
 
-# depthcharge boots FIT images (LZ4 kernel + device tree)
-include $(LOCAL_PATH)/bootimage.mk
+# The boot and recovery images: mkbootimg.mk (BOARD_CUSTOM_BOOTIMG_MK)
