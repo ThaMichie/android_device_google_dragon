@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): vendor properties
+# Rollout switch of the FFmpeg Codec2 service's zero-copy output (ffmpeg_codec2 0006),
+# read by the service (mediacodec); off unless set
+vendor_internal_prop(vendor_codec2_ffmpeg_prop)

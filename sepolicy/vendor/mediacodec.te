@@ -3,3 +3,5 @@
 # Pixel C (dragon): the FFmpeg Codec2 service (mediacodec) decodes on NVDEC through
 # envideo, which reads the chip ID from /sys/devices/soc0/soc_id
 r_dir_file(mediacodec, sysfs_tegra_soc)
+# The zero-copy rollout switch (vendor.codec2.ffmpeg.zerocopy)
+get_prop(mediacodec, vendor_codec2_ffmpeg_prop)
