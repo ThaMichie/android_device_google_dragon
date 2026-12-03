@@ -18,10 +18,6 @@ $(call inherit-product, device/nvidia/foster_tab/device.mk)
 
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 
-# Permissions
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml
-
 # Keystore: software KeyMint only, so no hardware keystore feature
 ifneq ($(TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY),true)
 PRODUCT_COPY_FILES += \

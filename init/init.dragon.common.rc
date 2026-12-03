@@ -47,6 +47,8 @@ on early-init
 # has no bandwidth request: below ~408 MHz the USB device controller starves and
 # stops enumerating, and with the screen off the tablet can go silent (boot-test
 # runs 48-52). Keep at least 408 MHz until USB requests bandwidth.
+# Temporary (workarounds W3): the floor moves into the power HAL, and goes once USB
+# requests its own bandwidth.
 on boot
     write /sys/class/devfreq/6000c800.actmon/min_freq 408000000
 
@@ -66,13 +68,6 @@ on early-boot
 # fixed Android sleeps in s2idle.
 on boot
     write /sys/power/mem_sleep s2idle
-
-# Bluetooth name (tegra-x1-lineage). foster's bluetooth.prop names every device
-# "SHIELD Android TV"; the Pixel C announces itself as what it is. Not a read-only
-# property, so init can set it before Bluetooth first starts (the stack keeps the name
-# it found then in its own settings).
-on boot
-    setprop bluetooth.device.default_name "Pixel C"
 
 # Thermal HAL (tegra-x1-lineage, docs/notes/power-performance.md): the Pixel C's own
 # configuration (dragon-thermal.mk). Set before the HAL starts (class hal, late-init).

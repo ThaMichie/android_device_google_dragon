@@ -28,6 +28,9 @@ TARGET_RECOVERY_FSTAB := device/nvidia/foster/initfiles/fstab.dragon
 # Release tools: foster's, plus the Pixel C's FIT boot image
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
 
+# Properties
+TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
+
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 -include $(DEVICE_PATH)/widevine/BoardConfigWidevine.mk
