@@ -4,4 +4,6 @@
 #
 
 # Keyboard layouts (Google's DragonKeyboard) and the KeyboardUI overlay
-PRODUCT_PACKAGES += \n    DragonKeyboard \n    DragonKeyboardOverlay
+PRODUCT_PACKAGES += \
+    DragonKeyboard \
+    DragonKeyboardOverlay

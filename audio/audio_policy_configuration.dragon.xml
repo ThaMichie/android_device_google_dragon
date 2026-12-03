@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <!-- SPDX-FileCopyrightText: 2026 The LineageOS Project
-<!-- SPDX-License-Identifier: Apache-2.0
+     SPDX-License-Identifier: Apache-2.0
      Pixel C (dragon) audio policy, installed as
      /vendor/etc/audio/sku_dragon/audio_policy_configuration.xml: Android looks in
      /vendor/etc/audio/sku_${ro.boot.product.vendor.sku} first, and init_foster sets

@@ -4,4 +4,5 @@
 #
 
 # The Pixel C's thermal HAL configuration (vendor.thermal.config, init)
-PRODUCT_COPY_FILES += \n    $(DEVICE_PATH)/thermal/thermal-dragon.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-dragon.json
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/thermal/thermal-dragon.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-dragon.json

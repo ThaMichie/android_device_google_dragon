@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- SPDX-FileCopyrightText: 2026 The LineageOS Project
-<!-- SPDX-License-Identifier: Apache-2.0
+     SPDX-License-Identifier: Apache-2.0
      Pixel C (dragon), tegra-x1-lineage: device-specific additions to LineageOS's FFmpeg
      Codec2 list (device/mainline/common, installed as /vendor/etc/media_codecs_c2.xml).
      Android reads media_codecs_c2.xml, then this file; entries with update="true"

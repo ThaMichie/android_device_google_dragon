@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-FileCopyrightText: 2026 The LineageOS Project
-<!-- SPDX-License-Identifier: Apache-2.0
+     SPDX-License-Identifier: Apache-2.0
      Pixel C (dragon) primary module for BayLibre's generic audio HAL: one ALSA
      PCM (ADMAIF1 -> I2S1 -> RT5677) feeds the speaker amplifier (MAX98357A) and
      the headphone codec (NAU8825) at once; the kernel mutes the speaker while
