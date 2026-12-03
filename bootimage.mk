@@ -33,7 +33,14 @@ DRAGON_DTC          := $(HOST_OUT_EXECUTABLES)/dtc
 # DRAGON_BRINGUP_CMDLINE can still add them back for a bisect; test kernels add or
 # drop words with KTEST_CMDLINE_ADD / KTEST_CMDLINE_REMOVE (lineage/kernel-test/ktest.sh).
 DRAGON_BRINGUP_CMDLINE ?=
-DRAGON_KERNEL_CMDLINE := $(strip $(INTERNAL_KERNEL_CMDLINE) $(DRAGON_BRINGUP_CMDLINE))
+# foster's BoardConfig.mk sets cpufreq.default_governor=performance for the Shield. On the
+# battery-powered Pixel C it pins the CPU at 1.9 GHz from kernel start until init's
+# `on boot` writes schedutil (t210-common), and for good wherever that write misses the
+# policy (charger mode, recovery, a late cpufreq probe). Without the parameter the GKI
+# default applies, schedutil on arm64, the governor Android expects with the power HAL
+# (source.android.com/docs/core/power/power-hal). The Shield's images keep theirs.
+DRAGON_KERNEL_CMDLINE := $(strip $(filter-out cpufreq.default_governor=%,$(INTERNAL_KERNEL_CMDLINE)) \
+                                 $(DRAGON_BRINGUP_CMDLINE))
 
 INSTALLED_BOOTIMAGE_TARGET_dragon     := $(PRODUCT_OUT)/install/boot-dragon.img
 INSTALLED_RECOVERYIMAGE_TARGET_dragon := $(PRODUCT_OUT)/install/recovery-dragon.img
