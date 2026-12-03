@@ -6,3 +6,9 @@
 # Bluetooth: the Pixel C announces itself as what it is (foster's bluetooth.prop names
 # every model "SHIELD Android TV"; workarounds W14)
 bluetooth.device.default_name=Pixel C
+
+# Audio: BayLibre's generic HAL on the Pixel C's graph card (card "Google Pixel C",
+# device 0 = ADMAIF1 -> RT5677) and its mixer set-up (workarounds W23)
+persist.vendor.audio.primary.card_name=Pixel
+persist.vendor.audio.primary.device=0
+persist.vendor.audio.mixer.config=/vendor/etc/mixer_controls.dragon.xml
