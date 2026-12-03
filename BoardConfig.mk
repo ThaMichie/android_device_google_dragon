@@ -28,7 +28,9 @@ TARGET_RECOVERY_FSTAB := device/nvidia/foster/initfiles/fstab.dragon
 # Release tools: foster's, plus the Pixel C's FIT boot image
 TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
 
-# Properties
+# Properties: foster's bluetooth.prop names the device "SHIELD Android TV"; vendor.prop
+# names it "Pixel C", and the build refuses the same property assigned twice
+TARGET_VENDOR_PROP := $(filter-out device/nvidia/foster/bluetooth.prop,$(TARGET_VENDOR_PROP))
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # SELinux
