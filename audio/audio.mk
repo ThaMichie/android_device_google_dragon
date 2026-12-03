@@ -15,3 +15,7 @@ PRODUCT_COPY_FILES += \
     $(AUDIO_POLICY_FWK)/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     $(AUDIO_POLICY_FWK)/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
     $(AUDIO_POLICY_FWK)/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml
+
+# Headphone detection from the jack's input device (ro.hardware=dragon only)
+PRODUCT_PACKAGES += \
+    DragonAudioOverlay

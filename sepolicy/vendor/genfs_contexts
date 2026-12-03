@@ -7,6 +7,9 @@ genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/7000c400.i2c:ec@1e:i2
 # The EC's USB-PD charger (cros-usbpd-charger, a cell of cros-ec-dev; the cell numbers
 # follow the EC driver's fixed cell order, the prefix covers any number)
 genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.1.auto/cros-usbpd-charger u:object_r:sysfs_batteryinfo:s0
+# The EC's sensors (cros-ec-sensorhub and its IIO devices: accelerometer, gyroscope,
+# magnetometer, light, proximity), for the IIO sensors HAL
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/cros-ec-dev.1.auto/cros-ec-sensorhub u:object_r:vendor_sysfs_iio:s0
 # USB device controller (xudc): hal_usb_gadget_default reads current_speed, system_server
 # resolves /sys/class/udc through it; both have read access to sysfs_udc (AOSP and
 # LineageOS mainline common). Path from the tablet (android-checks, 2026-12-02).
