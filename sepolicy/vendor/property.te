@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Mesa's vendor configuration (vendor.mesa.*): Mesa reads it through os_get_option in
+# every process that loads it (the allocator, SurfaceFlinger, system_server, apps), so
+# it must be readable by all of them; only the vendor side sets it (build.prop). As
+# vendor_default_prop it is denied to platform processes (gap 42, 2026-12-03).
+vendor_restricted_prop(vendor_mesa_prop)
+get_prop(domain, vendor_mesa_prop)
