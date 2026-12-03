@@ -16,6 +16,10 @@ TARGET_SENSOR_HAL_FEATURES  := accelerometer compass gyroscope light
 # No HDMI-CEC: the Pixel C has no HDMI output
 TARGET_TV_HDMI_CEC_HAL :=
 
+# No dEQP level declared until a dEQP run on the Pixel C shows which one holds
+# (CDD 7.1.4.1/C-2-5; read by the tegra-common fork)
+TARGET_TEGRA_DEQP_LEVEL :=
+
 # Features the Pixel C does not have (compliance gap rows 1, 2): no Ethernet, no NVIDIA
 # SHIELD features. Read by the foster fork's generic switches.
 TARGET_TEGRA_ETHERNET        := false
