@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- SPDX-FileCopyrightText: 2026 The LineageOS Project
+<!-- SPDX-License-Identifier: Apache-2.0
+     Pixel C (dragon), tegra-x1-lineage: device-specific additions to LineageOS's FFmpeg
+     Codec2 list (device/mainline/common, installed as /vendor/etc/media_codecs_c2.xml).
+     Android reads media_codecs_c2.xml, then this file; entries with update="true"
+     change the codecs declared there.
+
+     Codec2InfoBuilder flags every codec of a vendor Codec2 service as hardware-
+     accelerated unless it carries the "software-codec" attribute. In the FFmpeg service
+     only the video decoders with an envideo hwaccel run on the Tegra X1's NVDEC (H.264,
+     HEVC, VP8, VP9, MPEG-2, MPEG-4 and H.263 through the MPEG-4 hwaccel). The audio
+     decoders and AV1 have no hardware here, so they are marked software (CDD 5.1.10:
+     only hardware codecs may be characterised as hardware-accelerated).
+
+     Performance points and measured frame rates for the hardware decoders go here once
+     they are measured (CTS VideoDecoderPerfTest; docs/notes/android-codec2-video.md). -->
+<MediaCodecs>
+    <Decoders>
+        <MediaCodec name="c2.ffmpeg.aac.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+        <MediaCodec name="c2.ffmpeg.ac3.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+        <MediaCodec name="c2.ffmpeg.alac.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+        <MediaCodec name="c2.ffmpeg.flac.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+        <MediaCodec name="c2.ffmpeg.mp2.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+        <MediaCodec name="c2.ffmpeg.mp3.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+        <MediaCodec name="c2.ffmpeg.vorbis.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+        <MediaCodec name="c2.ffmpeg.av1.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+    </Decoders>
+</MediaCodecs>

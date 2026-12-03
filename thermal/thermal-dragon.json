@@ -1,0 +1,74 @@
+{
+    "Sensors":[
+        {
+            "Name":"cpu-thermal",
+            "Type":"CPU",
+            "Throttling":[
+                {
+                    "Type": "Hot",
+                    "Moderate": 85,
+                    "Severe": 90,
+                    "Critical": 95,
+                    "Shutdown": 101
+                }
+            ]
+        },
+        {
+            "Name":"gpu-thermal",
+            "Type":"GPU",
+            "Throttling":[
+                {
+                    "Type": "Hot",
+                    "Moderate": 85,
+                    "Severe": 90,
+                    "Critical": 95,
+                    "Shutdown": 101
+                }
+            ]
+        },
+        {
+            "Name":"board-thermal",
+            "Type":"SKIN",
+            "Optional":true,
+            "Throttling":[
+                {
+                    "Type": "Hot",
+                    "Light": 45,
+                    "Moderate": 50,
+                    "Severe": 55,
+                    "Critical": 60,
+                    "Emergency": 65
+                }
+            ]
+        },
+        {
+            "Name":"bq27742-0",
+            "Type":"BATTERY",
+            "Optional":true,
+            "Throttling":[
+                {
+                    "Type": "Hot",
+                    "Severe": 50,
+                    "Critical": 55,
+                    "Shutdown": 60
+                }
+            ]
+        },
+        {
+            "Name":"diode-thermal",
+            "Type":"SOC",
+            "Optional":true
+        },
+        {
+            "Name":"mem-thermal",
+            "Type":"UNKNOWN",
+            "Optional":true
+        },
+        {
+            "Name":"pllx-thermal",
+            "Type":"UNKNOWN",
+            "Optional":true
+        }
+    ],
+    "CoolingDevices":[]
+}

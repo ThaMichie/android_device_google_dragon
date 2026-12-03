@@ -1,0 +1,11 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Pixel C (dragon) AIDL Widevine service, from the tegra-x1-lineage project. The
+# platform's service_contexts names only the ClearKey instance of this interface;
+# hal_drm_service is the platform's type for it (system/sepolicy/public/service.te),
+# and the hal_drm attribute lets the service add it. The same line as in AOSP's
+# device/google/cuttlefish/shared/sepolicy/vendor/service_contexts.
+android.hardware.drm.IDrmFactory/widevine    u:object_r:hal_drm_service:s0

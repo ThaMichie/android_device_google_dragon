@@ -1,0 +1,17 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Pixel C (dragon) Widevine service, from the tegra-x1-lineage project: the AIDL
+# service of the LineageOS 24.0 build for the Pixel 5 (DRAGON_WIDEVINE_SERVICE=
+# aidl-redfin), this project's AIDL service (aidl) and the HIDL service of the
+# LineageOS 22.2 release (hidl); the build installs one of them
+/vendor/bin/hw/android\.hardware\.drm-service\.widevine-v17     u:object_r:hal_drm_widevine_exec:s0
+/vendor/bin/hw/android\.hardware\.drm-service\.widevine-dragon  u:object_r:hal_drm_widevine_exec:s0
+/vendor/bin/hw/android\.hardware\.drm@1\.3-service\.widevine    u:object_r:hal_drm_widevine_exec:s0
+/data/vendor/mediadrm(/.*)?                                     u:object_r:mediadrm_vendor_data_file:s0
+# The trusted-OS device of NVIDIA's TLK driver (kernel/src/security/tlk_driver), opened
+# by OEMCrypto for L1; the platform policy lets every DRM HAL use tee_device. Owner
+# and mode come from ueventd.t210ref.rc (system:drmrpc 0660).
+/dev/tlk_device                                                 u:object_r:tee_device:s0

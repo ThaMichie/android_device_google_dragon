@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 The LineageOS Project -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- The Bluetooth keyboard that comes with the device: SystemUI's KeyboardUI pairs
+         it when the keyboard is attached (tablet mode off). Value from Google's
+         device/google/dragon overlay. -->
+    <string name="config_packagedKeyboardName" translatable="false">Pixel C Keyboard</string>
+</resources>

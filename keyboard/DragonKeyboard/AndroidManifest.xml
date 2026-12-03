@@ -5,7 +5,8 @@
             android:allowClearUserData="false"
             android:label="@string/app_label">
 
-        <receiver android:name=".InputDeviceReceiver"
+        <receiver android:name=".DragonKeyboardReceiver"
+                android:exported="true"
                 android:label="@string/keyboard_layouts_label">
             <intent-filter android:priority="10">
                 <action android:name="android.hardware.input.action.QUERY_KEYBOARD_LAYOUTS" />

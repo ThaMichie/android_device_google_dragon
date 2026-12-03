@@ -1,0 +1,11 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+[
+  {
+    "repository": "android_device_nvidia_foster_tab",
+    "target_path": "device/nvidia/foster_tab"
+  }
+]

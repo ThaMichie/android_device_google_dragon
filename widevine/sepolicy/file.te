@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# /data/vendor/mediadrm, the DRM services' data folder (init.tegra.rc creates it).
+# Android 17's platform policy has no type for it any more and LineageOS's Tegra
+# policy has none either, so it would stay vendor_data_file; the name is the one
+# AOSP's device policies use (device/google/cuttlefish).
+type mediadrm_vendor_data_file, file_type, data_file_type;

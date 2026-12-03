@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# The Widevine DRM service of the Pixel C (dragon). Modelled on AOSP's own policy for
+# a Widevine HAL (device/google/cuttlefish/shared/sepolicy/vendor/hal_drm_widevine.te)
+# and compared with the rules compiled into the official LineageOS 22.2 release for
+# this tablet (vendor_sepolicy.cil): the same domain, exec type, init transition,
+# vndbinder use, data folder and file-descriptor rules.
+# One domain for whichever service is installed: the AIDL service of the LineageOS
+# 24.0 build for the Pixel 5 (android.hardware.drm-service.widevine-v17) or this
+# project's AIDL service (android.hardware.drm-service.widevine-dragon), which
+# register android.hardware.drm.IDrmFactory/widevine with servicemanager
+# (service_contexts in this folder), or the 22.2 release's HIDL service. This
+# project's AIDL service also opens /dev/hwbinder, because libwvhidl.so asks
+# libhwbinder for its caller; the platform policy gives every domain that device
+# (system/sepolicy/public/te_macros, hwbinder_use), and no hwservicemanager is
+# involved.
+# From the tegra-x1-lineage project (lineage/device-foster/widevine-sepolicy).
+
+type hal_drm_widevine, domain;
+type hal_drm_widevine_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_drm_widevine)
+
+# The hal_drm attribute brings the rest (system/sepolicy/private/hal_drm.te):
+# hwbinder and binder registration as a DRM HAL, the file descriptors of apps,
+# mediaserver and the allocator, execmem, and the trusted-OS device (tee_device).
+hal_server_domain(hal_drm_widevine, hal_drm)
+
+vndbinder_use(hal_drm_widevine)
+
+# buffers handed over by the codec services
+allow hal_drm_widevine mediacodec:fd use;
+allow hal_drm_widevine hal_codec2_server:fd use;
+
+# licences, certificates and usage tables in /data/vendor/mediadrm
+allow hal_drm_widevine mediadrm_vendor_data_file:dir create_dir_perms;
+allow hal_drm_widevine mediadrm_vendor_data_file:file create_file_perms;

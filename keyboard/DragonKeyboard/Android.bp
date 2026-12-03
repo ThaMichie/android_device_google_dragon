@@ -1,0 +1,47 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Pixel C keyboard layouts (DragonKeyboard): 15 key character maps for the Pixel C
+// keyboard (USB IDs 18d1:5018), registered with Android's input manager. From
+// android.googlesource.com/device/google/dragon, commit 8fbd3953fb70 (Apache-2.0,
+// see NOTICE); Android.mk replaced by this Soong file, following AOSP's
+// InputDevices, by the tegra-x1-lineage project.
+
+package {
+    default_applicable_licenses: ["dragon_keyboard_license"],
+}
+
+license {
+    name: "dragon_keyboard_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["NOTICE"],
+}
+
+android_app {
+    name: "DragonKeyboard",
+    srcs: [
+        "src/**/*.java",
+        ":validate_dragon_keymaps",
+    ],
+    resource_dirs: ["res"],
+    sdk_version: "current",
+    certificate: "platform",
+    optimize: {
+        enabled: false,
+    },
+}
+
+// Validate all key maps; an empty srcjar makes the check part of the app's build.
+genrule {
+    name: "validate_dragon_keymaps",
+    tools: [
+        "validatekeymaps",
+        "soong_zip",
+    ],
+    srcs: ["res/raw/*.kcm"],
+    out: ["validate_dragon_keymaps.srcjar"],
+    cmd: "$(location validatekeymaps) -q $(in) && $(location soong_zip) -o $(out)",
+}
