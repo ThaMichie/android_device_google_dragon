@@ -107,14 +107,15 @@ $(INSTALLED_RECOVERYIMAGE_VBOOT_dragon): $(INSTALLED_RECOVERYIMAGE_TARGET_dragon
 
 ALL_DEFAULT_INSTALLED_MODULES += $(INSTALLED_BOOTIMAGE_TARGET_dragon) \
 	$(INSTALLED_BOOTIMAGE_VBOOT_dragon) $(INSTALLED_RECOVERYIMAGE_VBOOT_dragon)
-ifneq ($(filter %_tab,$(TARGET_PRODUCT)),)
-# The tablet product's own boot.img and recovery.img are the signed images, so
-# everything built from them carries what depthcharge boots: the target files
-# (BOOTABLE_IMAGES/, which releasetools takes as prebuilt), the install package's
-# boot.img, and /vendor/etc/recovery* with install-recovery.sh (LineageOS's "update
-# recovery" option writes the signed recovery). foster's mkbootimg.mk leaves these
-# two targets to this file for the tablet product (apply.sh). The bare FIT images
-# stay in install/ for `fastboot boot`.
+ifeq ($(TARGET_TEGRA_DEVICE_BOOTIMG),true)
+# The tablet product (full_foster_tab.mk sets TARGET_TEGRA_DEVICE_BOOTIMG, so foster's
+# mkbootimg.mk leaves these two targets to this file, foster patch 0012): its own
+# boot.img and recovery.img are the signed images, so everything built from them
+# carries what depthcharge boots: the target files (BOOTABLE_IMAGES/, which
+# releasetools takes as prebuilt), the install package's boot.img, and
+# /vendor/etc/recovery* with install-recovery.sh (LineageOS's "update recovery"
+# option writes the signed recovery). The bare FIT images stay in install/ for
+# `fastboot boot`.
 $(INSTALLED_BOOTIMAGE_TARGET): $(INSTALLED_BOOTIMAGE_VBOOT_dragon)
 	$(call pretty,"Target boot image (Pixel C, vboot-signed): $@")
 	$(hide) cp $< $@
