@@ -4,9 +4,10 @@
      Pixel C (dragon) primary module for BayLibre's generic audio HAL: one ALSA
      PCM (ADMAIF1 -> I2S1 -> RT5677) feeds the speaker amplifier (MAX98357A) and
      the headphone codec (NAU8825) at once; the kernel mutes the speaker while
-     headphones are plugged in. Capture is the internal DMIC pair. The headset
-     microphone isn't routed yet (needs a 4-pole headset to test), so it isn't
-     offered. From the tegra-x1-lineage project (lineage/device-foster/audio). -->
+     headphones are plugged in. Capture is the internal DMIC pair or, with a 4-pole
+     headset plugged in, the headset microphone (NAU8825 -> RT5677 AIF3 -> DD MIX1;
+     the HAL switches the codec's path per device from mixer_controls.dragon.xml's
+     route sections). From the tegra-x1-lineage project (lineage/device-foster/audio). -->
 <module name="primary" halVersion="2.0">
     <attachedDevices>
         <item>Speaker</item>
@@ -34,6 +35,8 @@
         </devicePort>
         <devicePort tagName="Built-In Mic" type="AUDIO_DEVICE_IN_BUILTIN_MIC" role="source">
         </devicePort>
+        <devicePort tagName="Wired Headset Mic" type="AUDIO_DEVICE_IN_WIRED_HEADSET" role="source">
+        </devicePort>
     </devicePorts>
     <routes>
         <route type="mix" sink="Speaker"
@@ -43,6 +46,6 @@
         <route type="mix" sink="Wired Headset"
                sources="primary output"/>
         <route type="mix" sink="primary input"
-               sources="Built-In Mic"/>
+               sources="Built-In Mic,Wired Headset Mic"/>
     </routes>
 </module>

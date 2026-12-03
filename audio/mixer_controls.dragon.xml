@@ -56,4 +56,14 @@
         <set name="IF3 ADC Mux" value="STO3 ADC MIX"/>
         <set name="Stereo1 ADC2 Mux" value="DMIC"/>
     </init>
+    <route device="IN_MICROPHONE">
+        <set name="Stereo1 ADC2 Mux" value="DMIC"/>
+        <set name="ADC1 Capture Volume" value="23,23"/>
+        <set name="STO1 ADC Boost Volume" value="2,2"/>
+    </route>
+    <route device="IN_HEADSET">
+        <set name="Stereo1 ADC2 Mux" value="DD MIX1"/>
+        <set name="STO1 ADC Boost Volume" value="2,2"/>
+        <set name="ADC1 Capture Volume" value="27,27"/>
+    </route>
 </mixerControls>
