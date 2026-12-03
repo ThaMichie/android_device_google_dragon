@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# libcamera camera HAL: the Pixel C's two cameras (tegra-x1-lineage,
+# lineage/device-foster/camera). Installed as /vendor/etc/libcamera/camera_hal.yaml;
+# the HAL refuses internal cameras without this file.
+#
+# Keys are libcamera camera ids: the sensors' device-tree paths under /base.
+# Facing and rotation also come from the device tree (orientation, rotation =
+# 0 on both sensors), which the HAL prefers when present; these entries say
+# the same.
+
+cameras:
+  # Rear: Sony IMX219, 8 MP, CSI ports A+B (4 lanes), AD5823 lens
+  "/base/host1x@50000000/i2c@546c0000/camera@10":
+    location: back
+    rotation: 0
+
+  # Front: Sony IMX208, 2 MP, CSI port C (1 lane)
+  "/base/host1x@50000000/i2c@546c0000/camera@37":
+    location: front
+    rotation: 0

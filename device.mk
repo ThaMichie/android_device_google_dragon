@@ -56,6 +56,7 @@ PRODUCT_COPY_FILES += \
 include $(DEVICE_PATH)/audio/audio.mk
 include $(DEVICE_PATH)/firmware/firmware.mk
 include $(DEVICE_PATH)/keyboard/keyboard.mk
+-include $(DEVICE_PATH)/camera/camera.mk
 include $(DEVICE_PATH)/media/media.mk
 include $(DEVICE_PATH)/thermal/thermal.mk
 -include $(DEVICE_PATH)/widevine/widevine.mk
