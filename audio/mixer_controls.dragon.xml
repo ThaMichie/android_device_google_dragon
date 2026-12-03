@@ -9,13 +9,13 @@
 <mixerControls>
     <init>
         <set name="Sidetone Volume" value="0"/>
-        <set name="DAC1 Playback Volume" value="87"/>
-        <set name="STO1 ADC Boost Volume" value="2"/>
-        <set name="STO2 ADC Boost Volume" value="2"/>
-        <set name="STO3 ADC Boost Volume" value="0"/>
-        <set name="Mono ADC Boost Volume" value="2"/>
-        <set name="ADC1 Capture Volume" value="23"/>
-        <set name="ADC2 Capture Volume" value="23"/>
+        <set name="DAC1 Playback Volume" value="87,87"/>
+        <set name="STO1 ADC Boost Volume" value="2,2"/>
+        <set name="STO2 ADC Boost Volume" value="2,2"/>
+        <set name="STO3 ADC Boost Volume" value="0,0"/>
+        <set name="Mono ADC Boost Volume" value="2,2"/>
+        <set name="ADC1 Capture Volume" value="23,23"/>
+        <set name="ADC2 Capture Volume" value="23,23"/>
         <set name="Mic Volume" value="207"/>
         <set name="Frontend PGA Volume" value="1"/>
         <set name="I2S1 Mux" value="ADMAIF1"/>
@@ -51,7 +51,7 @@
         <set name="IF2 ADC1 Mux" value="OB01"/>
         <set name="IF2 ADC2 Mux" value="OB23"/>
         <set name="IF2 ADC TDM Swap Mux" value="2/3/1/4"/>
-        <set name="ADC3 Capture Volume" value="23"/>
+        <set name="ADC3 Capture Volume" value="23,23"/>
         <set name="IF2 ADC3 Mux" value="STO3 ADC MIX"/>
         <set name="IF3 ADC Mux" value="STO3 ADC MIX"/>
         <set name="Stereo1 ADC2 Mux" value="DMIC"/>
