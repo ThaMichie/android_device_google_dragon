@@ -1,8 +1,5 @@
 # SPDX-FileCopyrightText: 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
-# Pixel C (dragon): SoC description in /sys/devices/soc0 (genfs_contexts)
-type sysfs_tegra_soc, sysfs_type, fs_type;
-# SPDX-License-Identifier: MIT
 # Pixel C (dragon) sysfs types for paths AOSP and LineageOS mainline common do not label.
 
 # eMMC request queue of the boot disk: init.rc writes discard_max_bytes through
@@ -14,3 +11,6 @@ type vendor_sysfs_emmc_queue, fs_type, sysfs_type;
 # denials come from the mock sensors HAL and go with TARGET_SENSORS_HAL := iio
 # (android-checks' feat/iio-sensors), so they get no rule here.
 type vendor_sysfs_input_dev, fs_type, sysfs_type;
+
+# Pixel C (dragon): SoC description in /sys/devices/soc0 (genfs_contexts)
+type sysfs_tegra_soc, sysfs_type, fs_type;
