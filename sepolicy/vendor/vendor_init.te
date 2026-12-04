@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Pixel C (dragon): vendor_init
+
+# init loads /vendor/build.prop in vendor_init's context. Without this the camera
+# provider's FMQ sizes (property.te) are dropped at boot ("Do not have permissions to
+# set", build 21) and the provider falls back to the unlabelled ro.camera.* names.
+set_prop(vendor_init, vendor_camera_fmq_prop)

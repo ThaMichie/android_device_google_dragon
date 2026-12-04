@@ -25,3 +25,11 @@ gpu_access(hal_camera_default)
 # platform names ro.camera.*.fmq.size, which have no vendor label (default_prop
 # denials on build 20)
 get_prop(hal_camera_default, vendor_camera_fmq_prop)
+
+# The software ISP's GL stack, as in any GL client (build 21 denials, traced with strace):
+# - the platform libEGL (libgraphicsenv) reads ro.zygote.disable_gl_preload when it loads;
+#   AOSP grants the same read to hal_evs_default, another vendor HAL that renders with GL
+get_prop(hal_camera_default, zygote_config_prop)
+# - Mesa's Nouveau driver sizes GPU memory from /proc/meminfo's MemAvailable when the GPU
+#   has no VRAM (Tegra X1); without the read it reports 0
+allow hal_camera_default proc_meminfo:file r_file_perms;
