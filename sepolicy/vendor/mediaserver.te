@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# The graphics mapper (minigbm) runs inside every process that maps buffers and reads
+# vendor.minigbm.* (vendor_minigbm_prop, a vendor_public_prop). device/mainline grants it per
+# client but not mediaserver, which maps decoder output buffers for playback (denied on
+# build 20 during Widevine playback: mediaserver -> vendor_minigbm_prop file read; WV-5).
+get_prop(mediaserver, vendor_minigbm_prop)
