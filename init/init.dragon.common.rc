@@ -34,9 +34,13 @@ on post-fs-data
 # without a system_dlkm partition, and nothing loads its modules.load. Once the gap 13
 # layout puts them where Android loads them, zram comes up with the rest: the exec line
 # goes, the lz4 write and swapon_all stay.
+# modprobe returns once the kernel has created zram0 (its sysfs files exist), but ueventd
+# creates /dev/block/zram0 from the uevent in its own time: swapon_all waits for the node
+# (build 21's boot of 2026-12-04 21:48 ran without swap; mkswap ran 29 ms before the node).
 on fs
     exec u:r:modprobe:s0 -- /system/bin/modprobe -a -d /system/lib/modules zram.ko
     write /sys/block/zram0/comp_algorithm lz4
+    wait /dev/block/zram0 5
     swapon_all /vendor/etc/fstab.dragon
 
 on early-init
