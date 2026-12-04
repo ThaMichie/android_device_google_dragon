@@ -14,3 +14,8 @@ allow hal_power_default self:capability sys_nice;
 # public PerformanceHintManager API. setsched only: no getsched denial seen. Rules for
 # surfaceflinger, the composer or system_server only once their own sessions are denied here.
 allow hal_power_default appdomain:process setsched;
+# The allow above is in build 21's policy and the denial stays: apps run at their own MLS
+# categories (s0:c512,c768) and system/sepolicy's mls file allows process setsched across
+# levels only for mlstrustedsubject (l1 eq l2 or t1 == mlstrustedsubject). The HAL sets
+# scheduling only; it gets no file access to app data from this.
+typeattribute hal_power_default mlstrustedsubject;
