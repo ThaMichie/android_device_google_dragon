@@ -7,3 +7,7 @@ allow hal_power_default vendor_sysfs_tegra_emc_devfreq:file rw_file_perms;
 # ADPF: the HAL's sessions set their threads' scheduling (sched_setattr with uclamp),
 # denied without sys_nice (EPERM in its log). The rule Pixel power HALs carry.
 allow hal_power_default self:capability sys_nice;
+# ADPF hint sessions belong to app threads: the HAL sets their uclamp with sched_setattr
+# on the app's tid, which needs setsched on the app's domain (denied on build 20:
+# hal_power_default -> platform_app:process setsched, so app boosts never applied).
+allow hal_power_default appdomain:process setsched;
