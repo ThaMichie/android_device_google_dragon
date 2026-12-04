@@ -63,3 +63,10 @@ on boot
 # configuration (dragon-thermal.mk). Set before the HAL starts (class hal, late-init).
 on init
     setprop vendor.thermal.config thermal-dragon.json
+
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+# Power HAL (tegra-x1-lineage, docs/notes/power-performance.md): the Pixel C's own
+# powerhint (dragon-power.mk). Set before the HAL starts (class hal, late-init).
+on init
+    setprop vendor.powerhal.config powerhint.dragon.json
