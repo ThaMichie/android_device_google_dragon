@@ -8,6 +8,11 @@ DEVICE_PATH := device/google/dragon
 # Platform choices made before foster's device.mk reads them
 TARGET_MEDIA_C2_HAL := ffmpeg
 
+# Graphics buffers in the GPU's own layout: minigbm-upstream (tegra-common's default) with
+# its gbm_mesa backend, so Mesa allocates and nouveau picks block-linear (Tegra sector
+# layout) unless the buffer has CPU usage; buffers with CPU usage stay linear
+TARGET_MINIGBM_PLATFORM := gbm_mesa
+
 # Sensors: the Chrome EC's accelerometer, gyroscope, magnetometer and light sensor
 # through Intel's IIO sub-HAL (hardware/intel/sensors-iio)
 TARGET_SENSORS_HAL          := iio
