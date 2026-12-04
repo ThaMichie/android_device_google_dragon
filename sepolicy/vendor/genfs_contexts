@@ -49,3 +49,8 @@ genfscon sysfs /devices/soc0 u:object_r:sysfs_tegra_soc:s0
 # Memory clock devfreq (ACTMON): written by the power HAL (hal_power_default.te). The GPU's
 # devfreq is sysfs_gpu already (mainline common), with the power HAL's access there.
 genfscon sysfs /devices/platform/6000c800.actmon/devfreq u:object_r:vendor_sysfs_tegra_emc_devfreq:s0
+# The EC's USB-C extcon (extcon_usbc_cros_ec): system_server's extcon observer reads the
+# cable names (USB, USB-HOST, DP; denied on build 21 as plain sysfs). AOSP's own type,
+# which system_server may already read; AOSP's /class/extcon entry does not cover the
+# real /devices path.
+genfscon sysfs /devices/platform/7000c400.i2c/i2c-1/1-001e/7000c400.i2c:ec@1e:extcon0/extcon u:object_r:sysfs_extcon:s0
