@@ -15,6 +15,10 @@ BOARD_BOOTIMAGE_PARTITION_SIZE     := 33554432
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 33554432
 BOARD_VENDORIMAGE_PARTITION_SIZE   := 318767104
 
+# The vendor side first shipped with Android 6.0 (API 23) on the Pixel C:
+# ro.board.first_api_level, which VTS and the frozen vendor API checks read
+BOARD_SHIPPING_API_LEVEL := 23
+
 # Assert
 TARGET_OTA_ASSERT_DEVICE := dragon
 TARGET_BOARD_INFO_FILE   := $(DEVICE_PATH)/board-info.txt
