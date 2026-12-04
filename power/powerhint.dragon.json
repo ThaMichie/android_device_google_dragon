@@ -1,0 +1,97 @@
+{
+    "Nodes": [
+        {
+            "Name": "CPUMinFreq",
+            "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
+            "Values": ["1912500", "1734000", "1530000", "1326000", "1122000", "714000", "204000"],
+            "DefaultIndex": 6,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUMaxFreq",
+            "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
+            "Values": ["1912500", "1530000", "1224000"],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUMinFreq",
+            "Path": "/sys/class/devfreq/57000000.gpu/min_freq",
+            "Values": ["998400000", "768000000", "537600000", "307200000", "76800000"],
+            "DefaultIndex": 4,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GPUMaxFreq",
+            "Path": "/sys/class/devfreq/57000000.gpu/max_freq",
+            "Values": ["998400000", "768000000", "537600000"],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "EMCMinFreq",
+            "Path": "/sys/class/devfreq/6000c800.actmon/min_freq",
+            "Values": ["1600000000", "1065600000", "800000000", "408000000"],
+            "DefaultIndex": 3,
+            "ResetOnInit": true
+        }
+    ],
+    "Actions": [
+        { "PowerHint": "INTERACTION", "Node": "CPUMinFreq", "Duration": 1000, "Value": "1326000" },
+        { "PowerHint": "INTERACTION", "Node": "EMCMinFreq", "Duration": 1000, "Value": "800000000" },
+
+        { "PowerHint": "DISPLAY_UPDATE_IMMINENT", "Node": "CPUMinFreq", "Duration": 100, "Value": "1326000" },
+        { "PowerHint": "DISPLAY_UPDATE_IMMINENT", "Node": "EMCMinFreq", "Duration": 100, "Value": "800000000" },
+
+        { "PowerHint": "LAUNCH", "Node": "CPUMinFreq", "Duration": 3000, "Value": "1734000" },
+        { "PowerHint": "LAUNCH", "Node": "GPUMinFreq", "Duration": 3000, "Value": "537600000" },
+        { "PowerHint": "LAUNCH", "Node": "EMCMinFreq", "Duration": 3000, "Value": "1600000000" },
+
+        { "PowerHint": "DISPLAY_CHANGE", "Node": "CPUMinFreq", "Duration": 1000, "Value": "1326000" },
+
+        { "PowerHint": "GAME_LOADING", "Node": "CPUMinFreq", "Duration": 0, "Value": "1734000" },
+        { "PowerHint": "GAME_LOADING", "Node": "EMCMinFreq", "Duration": 0, "Value": "1600000000" },
+
+        { "PowerHint": "GAME", "Node": "CPUMinFreq", "Duration": 0, "Value": "1122000" },
+        { "PowerHint": "GAME", "Node": "GPUMinFreq", "Duration": 0, "Value": "537600000" },
+        { "PowerHint": "GAME", "Node": "EMCMinFreq", "Duration": 0, "Value": "800000000" },
+
+        { "PowerHint": "EXPENSIVE_RENDERING", "Node": "GPUMinFreq", "Duration": 0, "Value": "537600000" },
+
+        { "PowerHint": "SUSTAINED_PERFORMANCE", "Node": "CPUMaxFreq", "Duration": 0, "Value": "1530000" },
+        { "PowerHint": "SUSTAINED_PERFORMANCE", "Node": "GPUMaxFreq", "Duration": 0, "Value": "768000000" },
+
+        { "PowerHint": "LOW_POWER", "Node": "CPUMaxFreq", "Duration": 0, "Value": "1224000" },
+        { "PowerHint": "LOW_POWER", "Node": "GPUMaxFreq", "Duration": 0, "Value": "537600000" },
+
+        { "PowerHint": "DISPLAY_INACTIVE", "Node": "CPUMaxFreq", "Duration": 0, "Value": "1224000" },
+
+        { "PowerHint": "FIXED_PERFORMANCE", "Node": "CPUMinFreq", "Duration": 0, "Value": "1912500" },
+        { "PowerHint": "FIXED_PERFORMANCE", "Node": "GPUMinFreq", "Duration": 0, "Value": "998400000" },
+        { "PowerHint": "FIXED_PERFORMANCE", "Node": "EMCMinFreq", "Duration": 0, "Value": "1600000000" }
+    ],
+    "AdpfConfig": [
+        {
+            "Name": "REFRESH_60FPS",
+            "PID_On": true,
+            "PID_Po": 2.0,
+            "PID_Pu": 1.0,
+            "PID_I": 0.001,
+            "PID_I_Init": 200,
+            "PID_I_High": 512,
+            "PID_I_Low": -30,
+            "PID_Do": 500.0,
+            "PID_Du": 0.0,
+            "UclampMin_On": true,
+            "UclampMin_Init": 162,
+            "UclampMin_High": 1024,
+            "UclampMin_Low": 2,
+            "SamplingWindow_P": 1,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "StaleTimeFactor": 10.0,
+            "ReportingRateLimitNs": 166666660,
+            "TargetTimeFactor": 1.4
+        }
+    ]
+}
