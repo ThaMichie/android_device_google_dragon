@@ -27,8 +27,11 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 PRODUCT_COPY_FILES += \
     device/google/dragon/camera/camera_hal.yaml:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/camera_hal.yaml \
-    device/google/dragon/camera/configuration.yaml:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/configuration.yaml \
-    frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
-    frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml
+    device/google/dragon/camera/configuration.yaml:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/configuration.yaml
+
+# No camera features declared: on build 20 no app can stream (configure_streams
+# fails, cameras.md "First HAL run"), and a declared feature that doesn't work is
+# against CDD 7/C-0-7. android.hardware.camera.xml and camera.front.xml come back
+# once an app streams from both cameras and CtsCameraTestCases passes.
 
 endif
