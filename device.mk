@@ -8,6 +8,12 @@ DEVICE_PATH := device/google/dragon
 # Platform choices made before foster's device.mk reads them
 TARGET_MEDIA_C2_HAL := ffmpeg
 
+# Audio: BayLibre's HAL, not tegra-common's default mainline HAL, which on the Pixel C
+# could not capture, denied fast tracks and has no Pixel C UCM profile. BayLibre's HAL
+# reads the Pixel C's policy and mixer files (audio/). Back to the mainline HAL once a
+# Pixel C UCM profile passes the same checks.
+TARGET_AUDIO_HAL := baylibre
+
 # Graphics buffers in the GPU's own layout: minigbm-upstream (tegra-common's default) with
 # its gbm_mesa backend, so Mesa allocates and nouveau picks block-linear (Tegra sector
 # layout) unless the buffer has CPU usage; buffers with CPU usage stay linear
