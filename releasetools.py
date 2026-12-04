@@ -37,13 +37,14 @@ def IncrementalOTA_InstallEnd(info):
 
 
 def AddDragonBootImage(info):
-  """depthcharge needs a FIT kernel with the device tree: write
-  install/boot-dragon.img over boot.img. In recovery, LNX points at the Pixel C's
-  KERN-A (init.recovery.dragon.rc)."""
+  """depthcharge boots from the eMMC only a ChromeOS verified-boot kernel (key
+  block, signed preamble, signed FIT body): write install/boot-dragon-vboot.img
+  (bootimage.mk) to LNX; a bare image there is refused. In recovery, LNX points at
+  the Pixel C's KERN-A (init.recovery.dragon.rc)."""
   info.script.AppendExtra('''ifelse(
   getprop("ro.hardware") == "dragon",
   (
     ui_print("Writing the Pixel C boot image");
-    package_extract_file("install/boot-dragon.img", "/dev/block/by-name/LNX");
+    package_extract_file("install/boot-dragon-vboot.img", "/dev/block/by-name/LNX");
   )
 );''')

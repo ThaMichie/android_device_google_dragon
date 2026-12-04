@@ -33,6 +33,12 @@ TARGET_TEGRA_AVF := false
 # declare android.hardware.audio.low_latency (read by the foster fork, compliance gap 30)
 TARGET_TEGRA_AUDIO_LOW_LATENCY := false
 
+# boot.img and recovery.img are the Pixel C's vboot-signed images (bootimage.mk):
+# depthcharge boots only ChromeOS verified-boot kernels from the eMMC, and the target
+# files, the install package and the recovery updater all take these two images
+# (read by the foster fork's mkbootimg.mk, which then leaves both rules to the device)
+TARGET_TEGRA_DEVICE_BOOTIMG := true
+
 # The tablet model of the Tegra X1 platform
 $(call inherit-product, device/nvidia/foster_tab/device.mk)
 
