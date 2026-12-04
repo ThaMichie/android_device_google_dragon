@@ -21,9 +21,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES_DEBUG += \
     libcamera-cam
 
-# hw_get_module() picks camera.libcamera.so
+# hw_get_module() picks camera.libcamera.so. The FMQ sizes are the provider's own
+# defaults (1 MiB, CameraDeviceSession.cpp): set, they keep the provider from
+# falling back to the platform names ro.camera.*.fmq.size
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.hardware.camera=libcamera
+    ro.hardware.camera=libcamera \
+    ro.vendor.camera.req.fmq.size=1048576 \
+    ro.vendor.camera.res.fmq.size=1048576
 
 PRODUCT_COPY_FILES += \
     device/google/dragon/camera/camera_hal.yaml:$(TARGET_COPY_OUT_VENDOR)/etc/libcamera/camera_hal.yaml \

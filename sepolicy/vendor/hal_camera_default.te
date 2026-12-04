@@ -20,3 +20,8 @@ allow hal_camera_default dmabuf_system_heap_device:chr_file r_file_perms;
 # gpu_access() is the mainline commons' macro for Mesa clients (te_macros there);
 # the HAL already links the same-process Mesa libraries (gpu_sphal_use in AOSP).
 gpu_access(hal_camera_default)
+
+# The provider's metadata FMQ sizes (property.te). Without them it falls back to the
+# platform names ro.camera.*.fmq.size, which have no vendor label (default_prop
+# denials on build 20)
+get_prop(hal_camera_default, vendor_camera_fmq_prop)

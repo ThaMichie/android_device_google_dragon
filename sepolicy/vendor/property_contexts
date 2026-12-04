@@ -2,3 +2,5 @@
 # SPDX-License-Identifier: Apache-2.0
 # Pixel C (dragon): vendor property labels
 vendor.codec2.ffmpeg.zerocopy    u:object_r:vendor_codec2_ffmpeg_prop:s0 exact bool
+ro.vendor.camera.req.fmq.size    u:object_r:vendor_camera_fmq_prop:s0 exact int
+ro.vendor.camera.res.fmq.size    u:object_r:vendor_camera_fmq_prop:s0 exact int
