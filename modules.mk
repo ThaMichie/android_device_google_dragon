@@ -26,7 +26,6 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD += \
     snd-soc-rt5677-spi \
     snd-soc-max98357a \
     snd-soc-nau8825 \
-    tegra210-emc \
     tpm \
     tpm_i2c_infineon \
     v4l2-cci \
