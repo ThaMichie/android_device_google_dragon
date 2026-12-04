@@ -15,3 +15,11 @@
 
 # LineageOS's AIDL camera provider, which loads libcamera's camera HAL3 module
 /(vendor|system/vendor)/bin/hw/android\.hardware\.camera\.provider-service\.lineage    u:object_r:hal_camera_default_exec:s0
+
+# The Pixel C's recovery partition (mmcblk1p3). foster labels the Shield's SOS partition;
+# without this line the Pixel C's is the generic block_device and install-recovery
+# (LineageOS's "Update recovery") is denied at every boot. Since build 21 the build's
+# /vendor/etc/recovery.img is the vboot-signed recovery that depthcharge boots, so
+# install-recovery only rewrites the partition when it differs from the build's image
+# (owner's yes 2026-12-04, after the W20 install test; findings PS-20, PS-1).
+/dev/block/platform/700b0600\.mmc/by-name/recovery    u:object_r:recovery_block_device:s0
