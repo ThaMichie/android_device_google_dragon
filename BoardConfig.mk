@@ -36,6 +36,11 @@ TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
 TARGET_VENDOR_PROP := $(filter-out device/nvidia/foster/bluetooth.prop,$(TARGET_VENDOR_PROP))
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
+# Vulkan through Mesa NVK, only with DRAGON_VULKAN=nvk when building (vulkan/vulkan.mk)
+ifeq ($(DRAGON_VULKAN),nvk)
+BOARD_MESA3D_VULKAN_DRIVERS += nouveau
+endif
+
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 -include $(DEVICE_PATH)/widevine/BoardConfigWidevine.mk
