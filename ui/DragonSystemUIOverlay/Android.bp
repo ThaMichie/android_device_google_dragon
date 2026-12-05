@@ -1,0 +1,16 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Pixel C status bar spacing. SystemUI leaves the status bar's side padding to the
+// device: 4dp at the start and, on large screens (sw600dp), 0dp at the end, expecting
+// rounded-corner padding to add the rest. The Pixel C has square corners, so the
+// battery and notification icons sat at the screen edge. Applies only where
+// ro.hardware is "dragon" (see AndroidManifest.xml).
+//
+
+runtime_resource_overlay {
+    name: "DragonSystemUIOverlay",
+    sdk_version: "current",
+    soc_specific: true,
+}
