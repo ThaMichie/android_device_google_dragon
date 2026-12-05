@@ -1,0 +1,16 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Pixel C framework settings for a touch tablet. The framework's default is no
+// navigation bar (config_showNavigationBar false), and nothing in the foster tree,
+// which is built for Android TV, turns it on: the tablet had no navigation bar, no
+// taskbar and no gesture handle, and apps got no bottom inset. Applies only where
+// ro.hardware is "dragon" (see AndroidManifest.xml).
+//
+
+runtime_resource_overlay {
+    name: "DragonFrameworkOverlay",
+    sdk_version: "current",
+    soc_specific: true,
+}
