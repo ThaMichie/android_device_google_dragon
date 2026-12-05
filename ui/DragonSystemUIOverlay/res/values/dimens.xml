@@ -4,8 +4,11 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Square corners: give the status bar the standard 16dp edge margin on both sides
-         (SystemUI's defaults are 4dp, and 0dp at the end on large screens). -->
+    <!-- Square corners: SystemUI's defaults (4dp at the start, 0dp at the end on large
+         screens) expect rounded-corner padding on top, which the Pixel C never gets.
+         16dp is Material 3's standard edge margin, and the start padding AOSP's Pixel
+         device profiles set (goldfish pixel_6/7/8 SystemUIOverlay); confirmed on the
+         owner's screen on build 22. -->
     <dimen name="status_bar_padding_start">16dp</dimen>
     <dimen name="status_bar_padding_end">16dp</dimen>
 </resources>
