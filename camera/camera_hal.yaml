@@ -5,6 +5,8 @@
 # the HAL refuses internal cameras without this file.
 #
 # Keys are libcamera camera ids: the sensors' device-tree paths under /base.
+# The order sets the Android camera IDs (libcamera 0015): back 0, front 1, on
+# every boot.
 # Facing and rotation also come from the device tree (orientation, rotation =
 # 0 on both sensors), which the HAL prefers when present; these entries say
 # the same.
