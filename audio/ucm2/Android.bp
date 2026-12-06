@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
 // Pixel C ALSA UCM profile for LineageOS's mainline audio HAL, installed the way
-// external/alsa-ucm-conf installs its cards. The conf.d link uses alsa-lib's
-// driver-name lookup (conf.d/<driver>/<driver>.conf): the card's long name,
-// "Google Pixel C", has spaces, which install paths should not.
+// external/alsa-ucm-conf installs its cards. alsa-lib finds it through its
+// driver-name lookup (conf.d/<driver>/<driver>.conf), not the long-name one: the
+// card's long name, "Google Pixel C", has spaces, which install paths can't have.
+// That file dispatches on the long name, so other tegra-ape cards get no profile.
 // From the tegra-x1-lineage project (lineage/device-foster).
 
 prebuilt_etc {
@@ -16,11 +17,11 @@ prebuilt_etc {
     ],
 }
 
-install_symlink {
-    name: "dragon-ucm-conf-link-conf.d_tegra-ape",
+prebuilt_etc {
+    name: "dragon-ucm-conf-files-conf.d_tegra-ape",
     vendor: true,
-    installed_location: "etc/alsa/ucm2/conf.d/tegra-ape/tegra-ape.conf",
-    symlink_target: "../../Tegra/rt5677/Google-Pixel-C.conf",
+    relative_install_path: "alsa/ucm2/conf.d/tegra-ape",
+    src: "conf.d/tegra-ape/tegra-ape.conf",
 }
 
 phony {
@@ -28,6 +29,6 @@ phony {
     required: [
         "alsa-ucm-conf-base",
         "dragon-ucm-conf-files-Tegra_rt5677",
-        "dragon-ucm-conf-link-conf.d_tegra-ape",
+        "dragon-ucm-conf-files-conf.d_tegra-ape",
     ],
 }
