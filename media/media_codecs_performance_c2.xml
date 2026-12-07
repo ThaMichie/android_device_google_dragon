@@ -9,9 +9,12 @@
      Codec2InfoBuilder flags every codec of a vendor Codec2 service as hardware-
      accelerated unless it carries the "software-codec" attribute. In the FFmpeg service
      only the video decoders with an envideo hwaccel run on the Tegra X1's NVDEC (H.264,
-     HEVC, VP8, VP9, MPEG-2, MPEG-4 and H.263 through the MPEG-4 hwaccel). The audio
-     decoders and AV1 have no hardware here, so they are marked software (CDD 5.1.10:
-     only hardware codecs may be characterised as hardware-accelerated).
+     HEVC, VP8, VP9, MPEG-2 and MPEG-4, each measured: NVDEC runtime-active during CTS
+     CodecDecoderTest). H.263 decodes in software although FFmpeg's H.263 decoder lists the
+     MPEG-4 hwaccel: NVDEC stayed idle for every H.263 clip (2026-12-06) because the
+     envideo size check has no H.263 case and hwaccel setup fails (findings CV-16). The audio
+     decoders, H.263 and AV1 are marked software (CDD 5.1.10: only hardware codecs may be
+     characterised as hardware-accelerated).
 
      Measured frame rates come from CTS VideoDecoderPerfTest runs reduced with
      get_achievable_rates.py (docs/notes/android-codec2-video.md, "Measured rates"): VP9 is
@@ -40,6 +43,9 @@
             <Attribute name="software-codec" />
         </MediaCodec>
         <MediaCodec name="c2.ffmpeg.av1.decoder" update="true">
+            <Attribute name="software-codec" />
+        </MediaCodec>
+        <MediaCodec name="c2.ffmpeg.h263.decoder" update="true">
             <Attribute name="software-codec" />
         </MediaCodec>
         <!-- VP9 runs on NVDEC up to 3840x2160 (NVIDIA's L4T r28.3 Jetson TX1 software features
