@@ -13,8 +13,9 @@
      decoders and AV1 have no hardware here, so they are marked software (CDD 5.1.10:
      only hardware codecs may be characterised as hardware-accelerated).
 
-     Performance points and measured frame rates for the hardware decoders go here once
-     they are measured (CTS VideoDecoderPerfTest; docs/notes/android-codec2-video.md). -->
+     Measured frame rates come from CTS VideoDecoderPerfTest runs reduced with
+     get_achievable_rates.py (docs/notes/android-codec2-video.md, "Measured rates"): VP9 is
+     measured (build 21); the other hardware decoders follow as they are measured. -->
 <MediaCodecs>
     <Decoders>
         <MediaCodec name="c2.ffmpeg.aac.decoder" update="true">
@@ -49,6 +50,14 @@
             <Limit name="size" min="2x2" max="3840x3840" />
             <Limit name="block-size" value="16x16" />
             <Limit name="block-count" range="1-32400" />
+            <!-- CTS VideoDecoderPerfTest, build 21, 3 runs (get_achievable_rates.py -I: the tool
+                 wants 20 samples per size, 3 runs give 6). Re-measure on each build that
+                 changes the decode path. -->
+            <Limit name="measured-frame-rate-320x180" range="679-679" />
+            <Limit name="measured-frame-rate-640x360" range="344-349" />
+            <Limit name="measured-frame-rate-1280x720" range="105-106" />
+            <Limit name="measured-frame-rate-1920x1080" range="55-56" />
+            <Limit name="measured-frame-rate-3840x2160" range="15-16" />
         </MediaCodec>
     </Decoders>
 </MediaCodecs>
