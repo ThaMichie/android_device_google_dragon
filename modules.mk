@@ -36,6 +36,7 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD += \
     tegra_wdt \
     cros_usbpd_notify \
     cros_usbpd-charger \
+    cros-ec-typec \
     brcmfmac-cyw
 
 # Recovery: the panel, backlight, touch and Chrome EC (battery, keyboard) modules
