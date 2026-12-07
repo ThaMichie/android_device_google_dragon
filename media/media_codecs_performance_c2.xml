@@ -41,5 +41,14 @@
         <MediaCodec name="c2.ffmpeg.av1.decoder" update="true">
             <Attribute name="software-codec" />
         </MediaCodec>
+        <!-- VP9 runs on NVDEC up to 3840x2160 (NVIDIA's L4T r28.3 Jetson TX1 software features
+             list VP9 decode at 3840 x 2160); LineageOS caps it at 2048x2048. The size bound allows
+             portrait, the block count caps the area at 3840x2160 (240 x 135 blocks). Measured on
+             build 21 through Codec2 with CTS VideoDecoderPerfTest: 15-16 fps at 3840x2160. -->
+        <MediaCodec name="c2.ffmpeg.vp9.decoder" update="true">
+            <Limit name="size" min="2x2" max="3840x3840" />
+            <Limit name="block-size" value="16x16" />
+            <Limit name="block-count" range="1-32400" />
+        </MediaCodec>
     </Decoders>
 </MediaCodecs>
