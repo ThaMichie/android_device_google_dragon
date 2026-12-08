@@ -81,3 +81,6 @@ include $(DEVICE_PATH)/vulkan/vulkan.mk
 
 # Proprietary files (extract-files.py; never committed)
 $(call inherit-product-if-exists, vendor/google/dragon/dragon-vendor.mk)
+
+# Private overlay (not public; absent in public builds)
+$(call inherit-product-if-exists, vendor/dragon-private/dragon-private.mk)

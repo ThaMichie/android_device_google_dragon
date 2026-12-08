@@ -47,3 +47,6 @@ endif
 
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
+# Private overlay (not public; absent in public builds)
+-include vendor/dragon-private/BoardConfig.mk
