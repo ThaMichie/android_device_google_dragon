@@ -7,6 +7,11 @@
 # every model "SHIELD Android TV"; workarounds W14)
 bluetooth.device.default_name=Pixel C
 
+# Audio: the RT5677 runs from a fixed 12.288 MHz MCLK shared with its 48 kHz-only speaker
+# and headphone links, so the card only works at 48 kHz (findings AU-4); the mainline HAL
+# takes a card's rates from this property
+vendor.audio.mainline.card.C.rates=48000
+
 # Sensors: Intel's IIO sub-HAL takes each sensor's vendor and power (mA) from
 # ro.vendor.iio.<type>.*; without them every sensor reports an empty vendor and 0 mA.
 # Values from Google's stock sensors HAL (sensor_hub/sensors.cpp): all sit behind the
