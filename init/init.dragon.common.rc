@@ -57,13 +57,13 @@ on boot
     write /sys/class/devfreq/6000c800.actmon/min_freq 408000000
 
 # Sleep (tegra-x1-lineage, docs/notes/deep-sleep-freeze-handoff.md). Android sleeps in
-# deep sleep (SC7, about 17 mA against about 140 mA in suspend-to-idle). The freezes seen
-# after a resume came from nouveau's GPU resume (GPU power sequence, kernel/patches
-# 0126-0129) and the RT5677 DSP VAD deadlock (0097), not from USB: the soak of
-# 2026-12-05 ran 200 deep sleeps with adbd re-attaching to the USB device controller
-# after every one.
+# suspend-to-idle (s2idle, about 140 mA) until deep sleep (SC7, about 17 mA) passes a
+# soak on the shipping kernel. On 2026-12-08 the deep soak on build 22 panicked in round 8
+# (RCU stall: CPU0's timer stopped during deep entry, DS-40), and the stock build-22
+# kernel froze in its own deep sleep twice with no watchdog reset (DS-41). Deep-sleep tests
+# select it at run time (echo deep > /sys/power/mem_sleep) on a build with the SC7 firmware.
 on boot
-    write /sys/power/mem_sleep deep
+    write /sys/power/mem_sleep s2idle
 
 # Thermal HAL (tegra-x1-lineage, docs/notes/power-performance.md): the Pixel C's own
 # configuration (dragon-thermal.mk). Set before the HAL starts (class hal, late-init).
