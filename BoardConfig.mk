@@ -45,6 +45,12 @@ ifeq ($(DRAGON_VULKAN),nvk)
 BOARD_MESA3D_VULKAN_DRIVERS += nouveau
 endif
 
+# Wi-Fi: no bcmdhd driver-command library (foster sets it). Its commands use a private
+# ioctl that only bcmdhd has; on the mainline brcmfmac driver each one fails, and after
+# five in a row wpa_supplicant reports the driver hung. Empty means the built-in stub.
+BOARD_HOSTAPD_PRIVATE_LIB        :=
+BOARD_WPA_SUPPLICANT_PRIVATE_LIB :=
+
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
