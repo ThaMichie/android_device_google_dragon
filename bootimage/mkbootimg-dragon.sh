@@ -33,7 +33,8 @@ W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 magic() { od -An -tx1 -N4 "$1" | tr -d ' \n'; }
 case "$KERNEL" in *.lz4) COMP=lz4 ;; *) COMP=none ;; esac
 if [ $COMP = lz4 ] && [ "$(magic "$KERNEL")" = 02214c18 ]; then
-  "$LZ4" -d -q -c "$KERNEL" | "$LZ4" -9 -q --no-frame-crc -c > "$W/Image.lz4"
+  # -12 (LZ4 HC max): same frame format for depthcharge, ~80 KB smaller; build 22 recovery was 99.15% of 32 MiB at -9
+  "$LZ4" -d -q -c "$KERNEL" | "$LZ4" -12 -q --no-frame-crc -c > "$W/Image.lz4"
   KERNEL=$W/Image.lz4
 fi
 ORIG_XZ=
