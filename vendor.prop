@@ -12,17 +12,3 @@ bluetooth.device.default_name=Pixel C
 # takes a card's rates from this property
 vendor.audio.mainline.card.C.rates=48000
 
-# Sensors: Intel's IIO sub-HAL takes each sensor's vendor and power (mA) from
-# ro.vendor.iio.<type>.*; without them every sensor reports an empty vendor and 0 mA.
-# Values from Google's stock sensors HAL (sensor_hub/sensors.cpp): all sit behind the
-# EC, vendor "Google"; power as rated for the BMI160, BMM150 and Si1141.
-ro.vendor.iio.accel.vendor=Google
-ro.vendor.iio.accel.power=0.18
-ro.vendor.iio.anglvel.vendor=Google
-ro.vendor.iio.anglvel.power=0.85
-ro.vendor.iio.magn.vendor=Google
-ro.vendor.iio.magn.power=5.0
-ro.vendor.iio.illuminance.vendor=Google
-ro.vendor.iio.illuminance.power=0.12
-ro.vendor.iio.proximity.vendor=Google
-ro.vendor.iio.proximity.power=0.12

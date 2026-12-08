@@ -75,6 +75,7 @@ include $(DEVICE_PATH)/keyboard/keyboard.mk
 -include $(DEVICE_PATH)/camera/camera.mk
 include $(DEVICE_PATH)/media/media.mk
 include $(DEVICE_PATH)/power/power.mk
+include $(DEVICE_PATH)/sensors/sensors.mk
 include $(DEVICE_PATH)/thermal/thermal.mk
 include $(DEVICE_PATH)/vulkan/vulkan.mk
 -include $(DEVICE_PATH)/ui/ui.mk
