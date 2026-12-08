@@ -39,8 +39,8 @@ TARGET_TEGRA_NVIDIA_FEATURES := false
 # no /dev/kvm (read by the tegra-common fork, compliance gap 3)
 TARGET_TEGRA_AVF := false
 
-# No low-latency audio: the Pixel C has no FAST path (85 ms measured), so it does not
-# declare android.hardware.audio.low_latency (read by the foster fork, compliance gap 30)
+# android.hardware.audio.low_latency is not declared until the mainline HAL's output
+# meets CDD 5.6's latency limits on the tablet (read by the foster fork, compliance gap 30)
 TARGET_TEGRA_AUDIO_LOW_LATENCY := false
 
 # boot.img and recovery.img are the Pixel C's vboot-signed images (bootimage.mk):
