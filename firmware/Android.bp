@@ -1,0 +1,44 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Wi-Fi firmware for the BCM4354 (SDIO) of the Pixel C, with WPA3 (external SAE).
+//
+// The input is Google's stock fw_bcmdhd.bin (7.35.107.1), which comes from the
+// vendor repo (proprietary_vendor_google_dragon) as the filegroup
+// dragon_stock_fw_bcmdhd. sae-patch.json holds only the tegra-x1-lineage
+// project's own bytes (firmware/bcm4354-wpa3, source commit named inside);
+// apply_sae_patch.py puts them into the stock image at build time and refuses
+// any input or result whose sha256 differs from the manifest. The patched
+// firmware is never committed anywhere.
+
+python_binary_host {
+    name: "dragon_apply_sae_patch",
+    main: "apply_sae_patch.py",
+    srcs: ["apply_sae_patch.py"],
+}
+
+genrule {
+    name: "dragon_bcm4354_sae_gen",
+    tools: ["dragon_apply_sae_patch"],
+    srcs: [
+        ":dragon_stock_fw_bcmdhd",
+        "sae-patch.json",
+    ],
+    out: ["brcmfmac4354-sdio.google,smaug-rev8.bin"],
+    cmd: "$(location dragon_apply_sae_patch) $(location :dragon_stock_fw_bcmdhd) " +
+        "$(location sae-patch.json) $(out)",
+}
+
+// Replaces linux-firmware's Cypress BCM4354 package: that firmware has the full
+// WoWLAN iovar set and its own CLM blob but no SAE; the stock build uses its
+// built-in CLM (register SW-32), so no clm_blob is installed with it.
+prebuilt_firmware {
+    name: "dragon_bcm4354",
+    src: ":dragon_bcm4354_sae_gen",
+    sub_dir: "brcm",
+    filename: "brcmfmac4354-sdio.google,smaug-rev8.bin",
+    vendor: true,
+    overrides: ["linux_firmware_cypress-bcm4354"],
+}
