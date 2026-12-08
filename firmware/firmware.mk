@@ -4,16 +4,16 @@
 #
 
 # Board firmware that is not a plain stock file (those come from
-# proprietary-files.txt): the Wi-Fi firmware, stock fw_bcmdhd.bin or its WPA3 build,
-# as a module that replaces linux-firmware's Cypress package and its CLM blob; the
-# SC7 entry firmware built from the tegra-x1-lineage sources; Google's signed
-# warm-boot (LP0 resume) image from the stock bootloader. Staged outside git; a file
+# proprietary-files.txt).
+# Wi-Fi: dragon_bcm4354 (Android.bp here) patches the stock fw_bcmdhd.bin from the
+# vendor repo with our WPA3 code at build time and replaces linux-firmware's Cypress
+# package.
+PRODUCT_PACKAGES += dragon_bcm4354
+
+# The SC7 entry firmware built from the tegra-x1-lineage sources and Google's signed
+# warm-boot (LP0 resume) image from the stock bootloader: staged outside git; a file
 # that is not staged is left out.
 DRAGON_FW_DIR ?= vendor/google/dragon/firmware
-
-ifneq ($(wildcard $(DRAGON_FW_DIR)/Android.bp),)
-PRODUCT_PACKAGES += dragon_bcm4354
-endif
 
 DRAGON_FW_FILES := \
     tegra_sc7_entry.fw:nvidia/tegra210/tegra_sc7_entry.fw \
