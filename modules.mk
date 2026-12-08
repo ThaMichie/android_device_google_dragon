@@ -37,6 +37,7 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD += \
     cros_usbpd_notify \
     cros_usbpd-charger \
     cros-ec-typec \
+    gpio-cros-ec \
     brcmfmac-cyw
 
 # Recovery: the panel, backlight, touch and Chrome EC (battery, keyboard) modules
