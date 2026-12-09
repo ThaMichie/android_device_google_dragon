@@ -23,11 +23,11 @@ genrule {
     name: "dragon_bcm4354_sae_gen",
     tools: ["dragon_apply_sae_patch"],
     srcs: [
-        ":dragon_stock_fw_bcmdhd",
+        "//vendor/google/dragon:dragon_stock_fw_bcmdhd",
         "sae-patch.json",
     ],
     out: ["brcmfmac4354-sdio.google,smaug-rev8.bin"],
-    cmd: "$(location dragon_apply_sae_patch) $(location :dragon_stock_fw_bcmdhd) " +
+    cmd: "$(location dragon_apply_sae_patch) $(location //vendor/google/dragon:dragon_stock_fw_bcmdhd) " +
         "$(location sae-patch.json) $(out)",
 }
 
