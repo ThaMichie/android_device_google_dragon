@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Optional board files, from the same image as proprietary-files.txt. The vendor makefile
+# copies them only when the build sets DRAGON_FW_RT5677=yes: with the RT5677 DSP image
+# loaded, suspend can deadlock in the audio driver (KU-26), so it stays out by default.
+
+# Audio - Realtek ALC5677 DSP (voice activity)
+vendor/firmware/rt5677_elf_vad|4bfd3b98ad9e629de33fc2fcee7f7a873990f333
