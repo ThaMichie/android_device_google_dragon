@@ -10,9 +10,9 @@ vendor/firmware/rt5677_elf_vad|4bfd3b98ad9e629de33fc2fcee7f7a873990f333
 # Bluetooth - BCM4354 patch RAM, under the name the mainline btbcm driver asks for
 vendor/firmware/bcm4350c0.hcd:vendor/firmware/brcm/BCM4354.google,smaug-rev8.hcd|b8737848d5cc1e8a134f18f074f24fac15436fc5
 
-# Wi-Fi - BCM4354 firmware ("-": extracted, not installed as is); the input of firmware/'s WPA3 patch
-# step, which checks it (sha256 bec227ef...) and installs the patched copy
--vendor/firmware/fw_bcmdhd.bin|0a2574cb553916464b8ab39182016a68b3ec0e46
+# Wi-Fi - BCM4354 firmware: extracted only (no copy rule, no module), as the filegroup
+# dragon_stock_fw_bcmdhd; firmware/ patches it with WPA3 at build time and installs that
+vendor/firmware/fw_bcmdhd.bin;EXTRACT_ONLY;FILEGROUP=dragon_stock_fw_bcmdhd|0a2574cb553916464b8ab39182016a68b3ec0e46
 
 # Wi-Fi - BCM4354 NVRAM (board calibration), under brcmfmac's board-specific name
 system/etc/wifi/bcmdhd.cal:vendor/firmware/brcm/brcmfmac4354-sdio.google,smaug-rev8.txt|2eaac26bfd852f2053dc6487defda81a6a889c94
