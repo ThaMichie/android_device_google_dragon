@@ -68,7 +68,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/init/init.dragon.common.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.dragon.common.rc
 
-# Audio, board firmware, keyboard, media, power, thermal, Vulkan, SystemUI
+# Audio, board firmware, keyboard, media, power, device name, thermal, Vulkan, SystemUI
 include $(DEVICE_PATH)/audio/audio.mk
 include $(DEVICE_PATH)/firmware/firmware.mk
 include $(DEVICE_PATH)/keyboard/keyboard.mk
@@ -76,6 +76,7 @@ include $(DEVICE_PATH)/keyboard/keyboard.mk
 include $(DEVICE_PATH)/media/media.mk
 include $(DEVICE_PATH)/power/power.mk
 include $(DEVICE_PATH)/sensors/sensors.mk
+include $(DEVICE_PATH)/settings/settings.mk
 include $(DEVICE_PATH)/thermal/thermal.mk
 include $(DEVICE_PATH)/vulkan/vulkan.mk
 -include $(DEVICE_PATH)/ui/ui.mk

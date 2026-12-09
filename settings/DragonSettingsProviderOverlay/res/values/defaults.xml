@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The device name (Settings > About, Wi-Fi Direct, Bluetooth): foster's overlay
+         sets "SHIELD Android TV" for every foster device. -->
+    <string name="def_device_name_simple" translatable="false">Pixel C</string>
+</resources>

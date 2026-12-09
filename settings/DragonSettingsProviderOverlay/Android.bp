@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Pixel C device name: foster's SettingsProvider overlay names every foster device
+// "SHIELD Android TV" (def_device_name_simple), which is what Settings > About,
+// Wi-Fi Direct and the default Bluetooth name showed on the Pixel C. This overlay
+// names it "Pixel C", like its Bluetooth name (bluetooth.device.default_name) and its
+// fingerprint. Enabled only where ro.hardware is "dragon" (see AndroidManifest.xml).
+// The default is read when the settings database is created, so a tablet set up
+// before this keeps the name it has until it is renamed or wiped.
+
+runtime_resource_overlay {
+    name: "DragonSettingsProviderOverlay",
+    sdk_version: "current",
+    soc_specific: true,
+}
